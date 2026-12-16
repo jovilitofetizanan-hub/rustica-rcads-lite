@@ -1,7 +1,7 @@
 // RCADS Lite service worker — opens at once from the copy saved on the phone; the newest copy is fetched in the background.
 // Only this Lite folder is cached. Supabase and other sites are never cached. The full RCADS is not touched.
 const CACHE = 'rcads-lite-v1';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-lite-192.png', './icons/icon-lite-512.png'];
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-lite-192.png', './icon-lite-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {}))))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('rcads-lite') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
