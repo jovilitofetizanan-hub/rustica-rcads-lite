@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#3d2615">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RCADS Lite">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-lite-192.png">
+<link rel="apple-touch-icon" href="icons/icon-lite-192.png">
+<title>RCADS Lite — L1 (TEST)</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#3d2615;color:#3a2210;font-family:Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;overscroll-behavior:none}
+#app{max-width:480px;margin:0 auto;min-height:100vh;background:#f6efe3;display:flex;flex-direction:column}
+header{background:linear-gradient(180deg,#2d150b,#4c2b17);color:#f3e2c4;padding:14px 16px 12px;text-align:center}
+header .brand{font:900 11px Arial;letter-spacing:3px;color:#d7ad63}
+header .nm{font:900 18px Arial;margin-top:6px;color:#f7c86b}
+header .sub{font:700 12px Arial;opacity:.85;margin-top:2px}
+main{flex:1;padding:12px 12px 90px}
+.card{background:#fffaf2;border:1px solid #e4cfae;border-radius:16px;padding:14px;margin-bottom:12px}
+.h{font:900 14px Arial;color:#4a2a12;margin-bottom:8px}
+.st{border-radius:12px;padding:10px;text-align:center;font:900 14px Arial;background:#f1e4cf}
+.st.on{background:#e6f4e6;color:#1f5a2a}.st.brk{background:#fff3d6;color:#7a5200}.st.done{background:#efe7f7;color:#4a2a6a}
+.st small{display:block;font:700 11.5px Arial;margin-top:3px;opacity:.85}
+.qr{background:#fff;border-radius:14px;padding:12px;margin:10px auto 6px;max-width:300px}
+.qr svg{width:100%;height:auto;display:block}
+.c{text-align:center}
+.muted{font:700 12px Arial;color:#7a5a3a}
+.warn{background:#fff0ed;border:1px solid #e8b4a8;color:#8f3028;border-radius:12px;padding:10px;font:800 13px/1.4 Arial}
+.ok{background:#eef8ef;border:1px solid #b5d8b9;color:#1f4d27;border-radius:12px;padding:10px;font:800 13px/1.4 Arial}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font:900 14px Arial;background:#5b3519;color:#fff;margin-top:10px;cursor:pointer}
+.btn.light{background:#efe2cc;color:#5b3519}
+.pin{width:100%;padding:14px;border:1px solid #d8bfa1;border-radius:12px;font:900 24px Arial;text-align:center;letter-spacing:10px;margin-top:8px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#2d150b;display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav .w{display:flex;width:100%;max-width:480px}
+nav button{flex:1;border:0;background:transparent;color:#d9c4a5;font:900 10.5px Arial;padding:6px 2px;border-radius:12px;cursor:pointer}
+nav button span{display:block;font-size:20px;margin-bottom:2px}
+nav button.on{background:#5b3519;color:#fff}
+.hidden{display:none!important}
+.soon{text-align:center;padding:30px 10px;font:800 14px/1.5 Arial;color:#7a5a3a}
+details summary{cursor:pointer;font:800 13px Arial;color:#5b3519;padding:6px 0}
+#speed{position:fixed;right:6px;top:6px;background:rgba(0,0,0,.45);color:#fff;font:700 10px Arial;padding:3px 6px;border-radius:8px;z-index:9}
+#gate{position:fixed;inset:0;background:linear-gradient(160deg,#3d2615,#6b3f1d);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+#gate .box{width:100%;max-width:380px;background:#fffaf2;border-radius:18px;padding:22px 18px;text-align:center}
+#gate img{width:76px;height:76px;border-radius:50%}
+#gate .t{font:900 12px Arial;letter-spacing:2px;color:#9b5a1a;margin-top:8px}
+#gate h2{margin:4px 0 10px;font:900 19px Arial;color:#4a2a12}
+#gate .who{background:#f1e4cf;border-radius:12px;padding:10px;font:900 15px Arial}
+#gate .who small{display:block;font:700 11.5px Arial;color:#7a5a3a;margin-top:3px}
+#gate .msg{min-height:18px;font:800 12.5px Arial;color:#a1281f;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="speed"></div>
+<div id="gate"><div class="box"><img src="icons/icon-lite-192.png" alt=""><div class="t">RUSTICA • RCADS LITE</div><div id="gateBody"><h2>Opening…</h2></div></div></div>
+<div id="app" class="hidden">
+  <header><div class="brand">RUSTICA • RCADS LITE</div><div class="nm" id="hName"></div><div class="sub" id="hSub"></div></header>
+  <main>
+    <section data-tab="home">
+      <div class="card"><div class="st" id="status">…</div></div>
+      <div class="card c" id="qrCard"><div class="h">📲 MY ATTENDANCE QR</div><div id="qrBox"><div class="muted">Preparing your QR…</div></div></div>
+      <div class="card"><details id="brkD"><summary>☕ BREAK QR — show to an authorized Head, assistant or Manager</summary><div class="qr" id="brkQr"><div class="muted">…</div></div></details></div>
+      <div class="card"><div class="muted" id="syncInfo">—</div><button class="btn light" id="syncBtn" type="button">🔄 REFRESH</button><a class="btn light" style="text-align:center;text-decoration:none" href="https://jovilitofetizanan-hub.github.io/rustica-rcads-web/">Open the full RCADS</a></div>
+    </section>
+    <section data-tab="dtr" class="hidden"><div class="card soon">📅 MY DTR<br><small>Coming in the next RCADS Lite test (L2). Use the full RCADS for now.</small></div></section>
+    <section data-tab="id" class="hidden"><div class="card soon">🪪 MY ID<br><small>Coming in the next RCADS Lite test (L2).</small></div></section>
+    <section data-tab="sched" class="hidden"><div class="card soon">🗓 SCHEDULE<br><small>Coming in the next RCADS Lite test (L2).</small></div></section>
+  </main>
+  <nav><div class="w">
+    <button type="button" data-go="home" class="on"><span>🏠</span>HOME</button>
+    <button type="button" data-go="dtr"><span>📅</span>MY DTR</button>
+    <button type="button" data-go="id"><span>🪪</span>MY ID</button>
+    <button type="button" data-go="sched"><span>🗓</span>SCHEDULE</button>
+  </div></nav>
+</div>
+<script id="liteQr">
+/* Embedded QR encoder: Kazuhiko Arase QRCode, MIT license; vendored with npm qrcode-terminal. */
+(function(g){var __mods={},__cache={};
+__mods["QR8bitByte"]=function(module,exports,__require){
+var QRMode = __require("QRMode");
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+__mods["QRBitBuffer"]=function(module,exports,__require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+__mods["QRErrorCorrectLevel"]=function(module,exports,__require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+__mods["QRMaskPattern"]=function(module,exports,__require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+__mods["QRMath"]=function(module,exports,__require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+__mods["QRMode"]=function(module,exports,__require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+__mods["QRPolynomial"]=function(module,exports,__require){
+var QRMath = __require("QRMath");
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+__mods["QRRSBlock"]=function(module,exports,__require){
+var QRErrorCorrectLevel = __require("QRErrorCorrectLevel");
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+__mods["QRUtil"]=function(module,exports,__require){
+var QRMode = __require("QRMode");
+var QRPolynomial = __require("QRPolynomial");
+var QRMath = __require("QRMath");
+var QRMaskPattern = __require("QRMaskPattern");
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+__mods["index"]=function(module,exports,__require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = __require("QR8bitByte");
+var QRUtil = __require("QRUtil");
+var QRPolynomial = __require("QRPolynomial");
+var QRRSBlock = __require("QRRSBlock");
+var QRBitBuffer = __require("QRBitBuffer");
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+function __require(id){if(__cache[id])return __cache[id].exports;if(!__mods[id])throw new Error('QR module '+id+' not found');var m={exports:{}};__cache[id]=m;__mods[id](m,m.exports,__require);return m.exports;}g.RCADSQRCode=__require('index');g.RCADSQRErrorCorrectLevel=__require('QRErrorCorrectLevel');})(window);
+</script>
+<script id="liteApp">
+/* RCADS LITE — L1 (TEST, Dec 16 2026)
+   Employee app only. READ-ONLY toward the cloud: it never writes any RCADS data.
+   • Same Supabase, same device key, same personal PIN (checked exactly like the full RCADS, R160).
+   • Attendance QR = the same signed RCADSPASS "GO" QR as the full RCADS (R181/R487/R505/R506): new QR every second,
+     shown only within the branch radius, accepted by the Guard exactly like the full app.
+   • Break QR = same signed RCADSPASS "EMP" QR (R181).
+   • Lite keeps its own small copy of only what it needs (own access record, branch locations, own attendance) in IndexedDB. */
+(function(){'use strict';
+const T0=performance.now();
+const DEF_URL='https://funxupvftbjixcuvyljy.supabase.co',DEF_KEY='sb_publishable_aiYs01c-P3H7g-dA3a31_A_Aruw7UHH';
+const ACCESS='rcads_r160_emp_access_v1',GEO='rcads_r159_branch_geo_v1',DEVICE='rustica_r160_mypin_device';
+const ITER=120000,MAX_FAIL=5,LOCK_MIN=10,GO_MS=1000,ONE_R=50;
+const U=c=>String(c||'').trim().toUpperCase();
+const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const $=id=>document.getElementById(id);
+const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsJ=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const BR_NAME={SAN_RAFAEL:'San Rafael',CABANATUAN:'Cabanatuan',SAN_JUAN:'San Juan',ANGELES:'Angeles',SAN_FERNANDO:'San Fernando'};
+const bName=c=>BR_NAME[U(c)]||String(c||'').replace(/_/g,' ');
+
+/* ---------- small IndexedDB store (Lite's own copy; never touches the full RCADS storage) ---------- */
+const IDB={db:null,open(){return new Promise(res=>{try{const r=indexedDB.open('rcads-lite',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{IDB.db=r.result;res(true)};r.onerror=()=>res(false)}catch(e){res(false)}})},
+  get(k){return new Promise(res=>{if(!IDB.db)return res(null);try{const q=IDB.db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result??null);q.onerror=()=>res(null)}catch(e){res(null)}})},
+  put(k,v){return new Promise(res=>{if(!IDB.db)return res(false);try{const tx=IDB.db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)}catch(e){res(false)}})}};
+const MEM={};   /* key -> {v (text), at (updated_at)} */
+async function memLoad(){for(const k of await keysWanted()){const r=await IDB.get('kv:'+k);if(r)MEM[k]=r}}
+function val(k){const r=MEM[k];if(!r)return null;try{return JSON.parse(r.v)}catch(e){return null}}
+
+/* ---------- who am I (the phone's own RCADS link, set by the full RCADS) ---------- */
+function device(){return lsJ(DEVICE,null)}
+function cfg(){const c=lsJ('rcads_cloud_config_v1',{})||{};return {url:String(c.url||DEF_URL).trim(),key:String(c.publishableKey||c.anonKey||DEF_KEY).trim(),
+  secret:String(ls('r182_device_key')||c.syncSecret||'').trim(),branch:U(ls('r182_device_branch')||c.branch||'SAN_RAFAEL')}}
+async function keysWanted(){const d=device();const k=[ACCESS,GEO];if(d&&d.c)k.push('rustica_srf_local_attendance_'+U(d.c));return k}
+
+/* ---------- cloud (read only) ---------- */
+async function rpc(name,body){const C=cfg();const r=await fetch(C.url+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:C.key,Authorization:'Bearer '+C.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){d=t}if(!r.ok)throw new Error((d&&(d.message||d.error))||t||('HTTP '+r.status));return d}
+let SYNC={busy:null,at:0,err:''};
+async function sync(force){
+  if(SYNC.busy)return SYNC.busy;
+  SYNC.busy=(async()=>{const C=cfg();if(!C.secret||C.secret.length<8){SYNC.err='This phone is not linked to RCADS yet.';return false}
+    if(!navigator.onLine){SYNC.err='Offline — showing saved data.';return false}
+    const want=new Set(await keysWanted());const SK='lite_since_'+C.branch,FK='lite_full_'+C.branch;
+    const since=(await IDB.get(SK))||'',fullAt=+(await IDB.get(FK))||0;let rows=null;
+    try{
+      if(!force&&since&&Date.now()-fullAt<7*864e5){try{rows=await rpc('rustica_rcads_list_kv_since',{p_branch_code:C.branch,p_sync_secret:C.secret,p_since:new Date((Date.parse(since)||0)-15*60e3).toISOString()})}catch(e){rows=null}}
+      if(rows===null){rows=await rpc('rustica_rcads_list_kv',{p_branch_code:C.branch,p_sync_secret:C.secret});await IDB.put(FK,Date.now())}
+      let mx=Date.parse(since)||0;
+      for(const r of (Array.isArray(rows)?rows:[])){const k=String(r&&r.data_key||''),t=String(r&&r.updated_at||'');const tt=Date.parse(t)||0;if(tt>mx)mx=tt;
+        if(!want.has(k))continue;const cur=MEM[k];if(cur&&cur.at&&t&&t<=cur.at)continue;MEM[k]={v:String(r.data_value??''),at:t};await IDB.put('kv:'+k,MEM[k])}
+      mx=Math.min(mx,Date.now()+60e3);if(mx)await IDB.put(SK,new Date(mx).toISOString());
+      SYNC.at=Date.now();SYNC.err='';return true}
+    catch(e){SYNC.err='Could not reach RCADS: '+(e.message||e);return false}})();
+  try{return await SYNC.busy}finally{SYNC.busy=null;paintSync()}}
+
+/* ---------- internet time (same as the full RCADS: server Date header) ---------- */
+let CLK=null;
+async function syncClock(){try{const t0=performance.now();const r=await fetch(location.pathname+'?clock='+(crypto.randomUUID?crypto.randomUUID():Date.now()),{method:'HEAD',cache:'no-store'});const t1=performance.now();
+  const d=Date.parse(r.headers.get('Date')||'');if(!r.ok||!isFinite(d)||t1-t0>8000)return false;CLK={srv:d+500,perf:t1-(t1-t0)/2};return true}catch(e){return false}}
+function trueNow(){return CLK&&performance.now()-CLK.perf<15*60000?CLK.srv+(performance.now()-CLK.perf):null}
+function goNow(){const t=trueNow();return t?Math.round(t):Date.now()}
+
+/* ---------- crypto: identical to R160 / R181 ---------- */
+const hex=buf=>[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+async function pbkdf2(secret,salt){const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(String(secret)),'PBKDF2',false,['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode('RCADS-R160|'+salt),iterations:ITER,hash:'SHA-256'},key,256))}
+async function hmac(keyHex,msg){const kb=new Uint8Array(keyHex.match(/../g).map(h=>parseInt(h,16)));const k=await crypto.subtle.importKey('raw',kb,{name:'HMAC',hash:'SHA-256'},false,['sign']);return hex(await crypto.subtle.sign('HMAC',k,new TextEncoder().encode(msg))).slice(0,32)}
+const b64u=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const canon=p=>['RCADS-R181',p.t,p.c,p.b,p.ts,p.g||'',p.gl||'',p.geo||'',p.ph||''].join('|');
+function person(code){const a=val(ACCESS)||{};return (a.people||{})[U(code)]||null}
+async function makePayload(code,branch,type,geo){const r=person(code);if(!r||r.status!=='ACTIVE'||!r.pinHash)throw new Error('Your attendance access has not synced yet. Press REFRESH.');
+  const p={v:1,t:type,c:U(code),b:branch||'',ts:(type==='GO'?goNow():Date.now()),g:'',gl:'',geo:geo||'NA',ph:'OWN'};p.s=await hmac(r.pinHash,canon(p));return 'RCADSPASS:'+b64u(JSON.stringify(p))}
+function qrSvg(data){const QR=window.RCADSQRCode,E=window.RCADSQRErrorCorrectLevel;if(!QR||!E)return '<div>QR encoder unavailable</div>';const q=new QR(-1,E.M);q.addData(data);q.make();const n=q.getModuleCount(),z=4,s=n+z*2;let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+='M'+(c+z)+' '+(r+z)+'h1v1h-1z';return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'"><rect width="100%" height="100%" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>'}
+
+/* ---------- GPS: identical rule to R181 oneGeo (R505) ---------- */
+function oneGeo(){return new Promise(res=>{const cfg=val(GEO)||{};
+  const pts=Object.keys(cfg).filter(k=>cfg[k]&&isFinite(cfg[k].lat)&&isFinite(cfg[k].lng));if(!pts.length)return res({ok:false,msg:'The branch location is not set yet. See HR.'});
+  if(!navigator.geolocation)return res({ok:false,msg:'This phone has no GPS.'});
+  navigator.geolocation.getCurrentPosition(p=>{const R=6371000,r=x=>x*Math.PI/180;let best=null;
+    pts.forEach(k=>{const a=cfg[k],dl=r(p.coords.latitude-a.lat),dn=r(p.coords.longitude-a.lng),h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(p.coords.latitude))*Math.sin(dn/2)**2,d=2*R*Math.asin(Math.sqrt(h));if(!best||d<best.d)best={k,d}});
+    const acc=Math.round(p.coords.accuracy||0),d=Math.round(best.d),RR=Math.max(ONE_R,Math.min(150,+(cfg[best.k]&&cfg[best.k].radius)||ONE_R)),ok=best.d<=RR+Math.min(acc,30);
+    res(ok?{ok:true,branch:best.k,d,acc}:{ok:false,d,acc,branch:best.k,msg:'You are '+(d>=1000?(d/1000).toFixed(1)+' km':d+' m')+' from '+bName(best.k)+'. The QR shows only at the branch (within '+ONE_R+' m). It does not show at home.'+(acc>ONE_R?' (GPS is weak: ±'+acc+' m — go outside / near the entrance.)':'')})},
+    e=>res({ok:false,msg:e&&e.code===1?'Location is BLOCKED for this app. Allow Location, then press TRY AGAIN.':'Location is OFF or not available. Turn ON Location, then press TRY AGAIN.'}),
+    {enableHighAccuracy:true,timeout:12000,maximumAge:20000})})}
+
+/* ---------- today's status from my own records (same states as R181 shiftState) ---------- */
+function records(code){const s=val('rustica_srf_local_attendance_'+U(code));return (s&&Array.isArray(s.records))?s.records:[]}
+function shiftState(code){const now=goNow();const day=v=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(v));
+  const all=records(code).filter(r=>r&&r.date&&isFinite(Date.parse(r.date))&&Date.parse(r.date)<=now&&day(r.date)===day(now)).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
+  let start=-1;for(let i=all.length-1;i>=0;i--){if(all[i].type==='IN'&&all[i].kind!=='Return'){start=i;break}}
+  if(start<0)return {state:'NONE'};const recs=all.slice(start),last=recs[recs.length-1];
+  if(last.type==='IN')return {state:'WORKING',recs,last};if(last.kind==='Break')return {state:'BREAK',recs,last};return {state:'ENDED',recs,last}}
+const fmtT=v=>{const d=new Date(v);return isNaN(d)?'':d.toLocaleTimeString('en-PH',{timeZone:'Asia/Manila',hour:'numeric',minute:'2-digit'})};
+
+/* ---------- PIN gate (same check as R160: PBKDF2 of the PIN = pinHash in the access record) ---------- */
+let ME=null,FAILS=+(ls('lite_fails')||0);
+function gate(html){$('gateBody').innerHTML=html;$('gate').classList.remove('hidden');$('app').classList.add('hidden')}
+function notLinked(){gate('<h2>📱 THIS PHONE IS NOT LINKED YET</h2><p style="font:700 13.5px/1.45 Arial;color:#5b3519">Open the full RCADS on this phone first and finish your setup with your personal QR from HR. Then open RCADS Lite again.</p><a class="btn" href="https://jovilitofetizanan-hub.github.io/rustica-rcads-web/" style="text-decoration:none">OPEN THE FULL RCADS</a>')}
+async function showGate(){const d=device();if(!d||!d.c)return notLinked();
+  const who='<div class="who">'+esc(d.n||d.c)+'<small>'+esc(U(d.c))+' • '+esc(bName(d.b))+'</small></div>';
+  let r=person(d.c);
+  if(!r){gate('<h2>MY PIN</h2>'+who+'<div class="msg" style="color:#7a5a3a">Connecting to RCADS…</div>');await sync(false);r=person(d.c)}
+  if(!r||!r.pinHash||r.status!=='ACTIVE'){const why=r&&r.status==='DISABLED'?'Your access was DISABLED by HR.':r&&r.status==='SETUP'?'Your PIN setup is not finished. Open the full RCADS and finish it with your QR from HR.':(SYNC.err||'Your access record has not arrived yet.');
+    gate('<h2>MY PIN</h2>'+who+'<div class="warn" style="margin-top:10px">'+esc(why)+'</div><button class="btn" id="gRetry" type="button">TRY AGAIN</button><a class="btn light" href="https://jovilitofetizanan-hub.github.io/rustica-rcads-web/" style="text-decoration:none">OPEN THE FULL RCADS</a>');$('gRetry').onclick=async()=>{await sync(true);showGate()};return}
+  gate('<h2>MY PIN</h2>'+who+'<input class="pin" id="gPin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password"><button class="btn" id="gGo" type="button">LOG IN</button><div class="msg" id="gMsg"></div>');
+  const inp=$('gPin');setTimeout(()=>{try{inp.focus()}catch(e){}},60);
+  const go=async()=>{const lockUntil=+(ls('lite_lock')||0);if(Date.now()<lockUntil){$('gMsg').textContent='Locked for '+LOCK_MIN+' minutes because of too many wrong PINs.';return}
+    const cur=person(d.c);if(!cur||cur.status!=='ACTIVE'){showGate();return}
+    $('gMsg').style.color='#7a5a3a';$('gMsg').textContent='Checking…';
+    let ok=false;try{ok=(await pbkdf2(inp.value,cur.pinSalt))===cur.pinHash}catch(e){$('gMsg').textContent='Secure crypto unavailable. Open RCADS Lite using the HTTPS link.';return}
+    if(!ok){FAILS++;if(FAILS>=MAX_FAIL){FAILS=0;try{localStorage.setItem('lite_lock',String(Date.now()+LOCK_MIN*60000))}catch(e){}}try{localStorage.setItem('lite_fails',String(FAILS))}catch(e){}
+      $('gMsg').style.color='#a1281f';$('gMsg').textContent='Wrong PIN.';inp.value='';return}
+    FAILS=0;try{localStorage.setItem('lite_fails','0')}catch(e){}
+    ME={code:U(d.c),name:d.n||d.c,branch:U(d.b||cfg().branch)};openApp()};
+  $('gGo').onclick=go;inp.addEventListener('keydown',e=>{if(e.key==='Enter')go()});inp.addEventListener('input',()=>{if(inp.value.length===4)go()})}
+
+/* ---------- the app ---------- */
+let GEOR={at:0,res:null,busy:null},QR={at:0,txt:'',msg:''},BRK={at:0};
+async function geoFresh(force){if(GEOR.busy)return GEOR.busy;if(!force&&GEOR.res&&Date.now()-GEOR.at<(GEOR.res.ok?60000:10000))return GEOR.res;
+  GEOR.busy=oneGeo().then(r=>{GEOR={at:Date.now(),res:r,busy:null};return r});return GEOR.busy}
+async function paintQr(){if(!ME||document.hidden)return;const box=$('qrBox');
+  const g=await geoFresh(false);
+  if(!g||!g.ok){if(box.dataset.k!=='no'+(g&&g.msg)){box.dataset.k='no'+(g&&g.msg);box.innerHTML='<div class="warn"><b>NO QR YET</b><br>'+esc(g&&g.msg||'')+'<br><small>📍 The attendance QR shows only when you are AT the branch, with Location ON.</small></div><button class="btn" id="qrRetry" type="button">🔄 TRY AGAIN</button>';$('qrRetry').onclick=()=>{GEOR={at:0,res:null,busy:null};paintQr()}}return}
+  try{const txt=await makePayload(ME.code,ME.branch,'GO','GUARD');QR={at:Date.now(),txt,msg:''};
+    box.dataset.k='qr';box.innerHTML='<div class="qr">'+qrSvg(txt)+'</div><b>SHOW THIS TO THE GUARD TO SCAN</b><div class="muted" style="margin-top:4px">A new QR every second — it works only for a few seconds and only once. A screenshot or a QR sent by chat does NOT work.</div>';box.setAttribute('data-qr',txt)}
+  catch(e){box.dataset.k='err';box.innerHTML='<div class="warn">'+esc(e.message)+'</div>'}}
+async function paintBreak(){if(!ME||!$('brkD').open||Date.now()-BRK.at<60000)return;try{$('brkQr').innerHTML=qrSvg(await makePayload(ME.code,ME.branch,'EMP','NA'));BRK.at=Date.now()}catch(e){$('brkQr').innerHTML='<i>'+esc(e.message)+'</i>'}}
+function paintStatus(){if(!ME)return;const st=shiftState(ME.code);const el=$('status');
+  const m={NONE:['','NO TIME IN TODAY YET','Show your QR to the Guard to TIME IN.'],WORKING:['on','ON DUTY • TIME IN '+fmtT(st.recs&&st.recs[0]&&st.recs[0].date),'Show your QR to the Guard when you TIME OUT.'],BREAK:['brk','ON BREAK since '+fmtT(st.last&&st.last.date),''],ENDED:['done','DUTY DONE • TIME OUT '+fmtT(st.last&&st.last.date),'Thank you! See you on your next duty.']}[st.state];
+  const h=esc(m[1])+(m[2]?'<small>'+esc(m[2])+'</small>':'');if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h;el.className='st '+m[0]}}
+function paintSync(){const el=$('syncInfo');if(!el)return;el.textContent=SYNC.err?SYNC.err:(SYNC.at?'✓ Updated '+new Date(SYNC.at).toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit'}):'Updating…')}
+function openApp(){$('gate').classList.add('hidden');$('app').classList.remove('hidden');$('hName').textContent=ME.name;$('hSub').textContent=ME.code+' • '+bName(ME.branch);
+  paintStatus();paintQr();paintSync();
+  const sp=$('speed');sp.textContent='⏱ ready in '+((performance.now()-T0)/1000).toFixed(1)+' s';}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-go]');if(!b)return;const k=b.getAttribute('data-go');
+  document.querySelectorAll('nav [data-go]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('main [data-tab]').forEach(s=>s.classList.toggle('hidden',s.getAttribute('data-tab')!==k));window.scrollTo(0,0)});
+$('brkD').addEventListener('toggle',()=>{BRK.at=0;paintBreak()});
+$('syncBtn').onclick=async()=>{$('syncInfo').textContent='Updating…';await sync(false);paintStatus()};
+setInterval(()=>{if(!ME||document.hidden)return;if(Date.now()-QR.at>=GO_MS)paintQr()},1000);
+setInterval(()=>{if(!ME||document.hidden)return;paintStatus()},5000);
+setInterval(()=>{if(ME&&!document.hidden)sync(false).then(paintStatus)},60000);
+setInterval(paintBreak,5000);setInterval(syncClock,10*60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ME){GEOR.at=0;sync(false).then(paintStatus);paintQr()}});
+window.addEventListener('online',()=>{syncClock();sync(false)});
+(async function boot(){await IDB.open();await memLoad();syncClock();
+  /* not for HR / guard / owner phones: they keep the full RCADS */
+  if(ls('rustica_r167_hrdevice_pin_flag')==='1'||ls('r182_device_role')==='HR'){gate('<h2>THIS IS AN HR DEVICE</h2><p style="font:700 13.5px Arial">RCADS Lite is for employees only.</p><a class="btn" href="https://jovilitofetizanan-hub.github.io/rustica-rcads-web/" style="text-decoration:none">OPEN THE FULL RCADS</a>');return}
+  showGate();sync(false).then(()=>{if(ME)paintStatus()})})();
+if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})})}
+window.__lite={version:'L1'};
+})();
+</script>
+</body>
+</html>

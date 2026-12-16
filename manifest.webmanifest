@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "RCADS Lite",
+  "short_name": "RCADS Lite",
+  "description": "Rustica RCADS Lite — employee app (QR, DTR, ID, Schedule)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#3d2615",
+  "theme_color": "#3d2615",
+  "icons": [
+    {"src": "icons/icon-lite-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icons/icon-lite-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
