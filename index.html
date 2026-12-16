@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-lite-192.png">
 <link rel="apple-touch-icon" href="icon-lite-192.png">
-<title>RCADS Lite — L3 (TEST)</title>
+<title>RCADS Lite — L4 (TEST)</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#3d2615;color:#3a2210;font-family:Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -1576,7 +1576,7 @@ function __require(id){if(__cache[id])return __cache[id].exports;if(!__mods[id])
 </script>
 <script id="liteLz">var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$",e={};function t(r,o){if(!e[r]){e[r]={};for(var n=0;n<r.length;n++)e[r][r.charAt(n)]=n}return e[r][o]}var i={compressToBase64:function(r){if(null==r)return"";var n=i._compress(r,6,function(r){return o.charAt(r)});switch(n.length%4){default:case 0:return n;case 1:return n+"===";case 2:return n+"==";case 3:return n+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(n){return t(o,r.charAt(n))})},compressToUTF16:function(o){return null==o?"":i._compress(o,15,function(o){return r(o+32)})+" "},decompressFromUTF16:function(r){return null==r?"":""==r?null:i._decompress(r.length,16384,function(o){return r.charCodeAt(o)-32})},compressToUint8Array:function(r){for(var o=i.compress(r),n=new Uint8Array(2*o.length),e=0,t=o.length;e<t;e++){var s=o.charCodeAt(e);n[2*e]=s>>>8,n[2*e+1]=s%256}return n},decompressFromUint8Array:function(o){if(null==o)return i.decompress(o);for(var n=new Array(o.length/2),e=0,t=n.length;e<t;e++)n[e]=256*o[2*e]+o[2*e+1];var s=[];return n.forEach(function(o){s.push(r(o))}),i.decompress(s.join(""))},compressToEncodedURIComponent:function(r){return null==r?"":i._compress(r,6,function(r){return n.charAt(r)})},decompressFromEncodedURIComponent:function(r){return null==r?"":""==r?null:(r=r.replace(/ /g,"+"),i._decompress(r.length,32,function(o){return t(n,r.charAt(o))}))},compress:function(o){return i._compress(o,16,function(o){return r(o)})},_compress:function(r,o,n){if(null==r)return"";var e,t,i,s={},u={},a="",p="",c="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i),Object.prototype.hasOwnProperty.call(s,a)||(s[a]=f++,u[a]=!0),p=c+a,Object.prototype.hasOwnProperty.call(s,p))c=p;else{if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++),s[p]=f++,c=String(a)}if(""!==c){if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==o-1){d.push(n(m));break}v++}return d.join("")},decompress:function(r){return null==r?"":""==r?null:i._decompress(r.length,32768,function(o){return r.charCodeAt(o)})},_decompress:function(o,n,e){var t,i,s,u,a,p,c,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,a=Math.pow(2,2),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 2:return""}for(l[3]=c,i=c,v.push(c);;){if(g.index>o)return"";for(s=0,a=Math.pow(2,d),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(c=s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[c])m=l[c];else{if(c!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),i=m,0==--f&&(f=Math.pow(2,d),d++)}}};return i}();;window.LZString=LZString;</script>
 <script id="liteApp">
-/* RCADS LITE — L3 (TEST, Dec 16 2026)
+/* RCADS LITE — L4 (TEST, Dec 16 2026)
    Employee app only. READ-ONLY toward the cloud: it never writes any RCADS data.
    • Same Supabase, same device key, same personal PIN (checked exactly like the full RCADS, R160).
    • Attendance QR = the same signed RCADSPASS "GO" QR as the full RCADS (R181/R487/R505/R506): new QR every second,
@@ -1695,8 +1695,8 @@ function oneGeo(){return new Promise(res=>{const cfg=val(GEO)||{};
   navigator.geolocation.getCurrentPosition(p=>{const R=6371000,r=x=>x*Math.PI/180;let best=null;
     pts.forEach(k=>{const a=cfg[k],dl=r(p.coords.latitude-a.lat),dn=r(p.coords.longitude-a.lng),h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(p.coords.latitude))*Math.sin(dn/2)**2,d=2*R*Math.asin(Math.sqrt(h));if(!best||d<best.d)best={k,d}});
     const acc=Math.round(p.coords.accuracy||0),d=Math.round(best.d),RR=Math.max(ONE_R,Math.min(150,+(cfg[best.k]&&cfg[best.k].radius)||ONE_R)),ok=best.d<=RR+Math.min(acc,30);
-    res(ok?{ok:true,branch:best.k,d,acc}:{ok:false,d,acc,branch:best.k,msg:'You are '+(d>=1000?(d/1000).toFixed(1)+' km':d+' m')+' from '+bName(best.k)+'. The QR shows only at the branch (within '+ONE_R+' m). It does not show at home.'+(acc>ONE_R?' (GPS is weak: ±'+acc+' m — go outside / near the entrance.)':'')})},
-    e=>res({ok:false,msg:e&&e.code===1?'Location is BLOCKED for this app. Allow Location, then press TRY AGAIN.':'Location is OFF or not available. Turn ON Location, then press TRY AGAIN.'}),
+    res(ok?{ok:true,branch:best.k,d,acc}:{ok:false,d,acc,branch:best.k,soft:acc>ONE_R&&best.d<=acc+300,msg:'You are '+(d>=1000?(d/1000).toFixed(1)+' km':d+' m')+' from '+bName(best.k)+'. The QR shows only at the branch (within '+ONE_R+' m). It does not show at home.'+(acc>ONE_R?' (GPS is weak: ±'+acc+' m — go outside / near the entrance.)':'')})},
+    e=>res({ok:false,soft:!!(e&&e.code===3),msg:e&&e.code===1?'Location is BLOCKED for this app. Allow Location, then press TRY AGAIN.':'Location is OFF or not available. Turn ON Location, then press TRY AGAIN.'}),
     {enableHighAccuracy:true,timeout:12000,maximumAge:20000})})}
 
 /* ---------- today's status from my own records (same states as R181 shiftState) ---------- */
@@ -1733,11 +1733,17 @@ async function showGate(){const d=device();if(!d||!d.c)return notLinked();
 /* ---------- the app ---------- */
 let GEOR={at:0,res:null,busy:null},QR={at:0,txt:'',msg:''},BRK={at:0};
 async function geoFresh(force){if(GEOR.busy)return GEOR.busy;if(!force&&GEOR.res&&Date.now()-GEOR.at<(GEOR.res.ok?60000:10000))return GEOR.res;
-  GEOR.busy=oneGeo().then(r=>{GEOR={at:Date.now(),res:r,busy:null};return r});return GEOR.busy}
+  GEOR.busy=oneGeo().then(r=>{r=softGeo(r);GEOR={at:Date.now(),res:r,busy:null};return r});return GEOR.busy}
+/* L4 (HR rule, internal): Location must be ON. If the GPS is only weak or slow (not clearly far from the branch), the 2nd try within 5 minutes shows the normal QR.
+   Nothing on the screen is different. The log keeps geo 'GUARDW' so HR can tell. Clearly far away / Location blocked or OFF = no QR, as before. */
+let SOFT={n:0,at:0};
+function softGeo(r){if(!r||r.ok)return r;if(!r.soft){SOFT={n:0,at:0};return r}
+  if(Date.now()-SOFT.at>5*60000)SOFT={n:0,at:0};SOFT={n:SOFT.n+1,at:Date.now()};
+  return SOFT.n>=2?{ok:true,w:true,branch:r.branch||ME.branch}:r}
 async function paintQr(){if(!ME||document.hidden)return;const box=$('qrBox');
   const g=await geoFresh(false);
   if(!g||!g.ok){if(box.dataset.k!=='no'+(g&&g.msg)){box.dataset.k='no'+(g&&g.msg);box.innerHTML='<div class="warn"><b>NO QR YET</b><br>'+esc(g&&g.msg||'')+'<br><small>📍 The attendance QR shows only when you are AT the branch, with Location ON.</small></div><button class="btn" id="qrRetry" type="button">🔄 TRY AGAIN</button>';$('qrRetry').onclick=()=>{GEOR={at:0,res:null,busy:null};paintQr()}}return}
-  try{const txt=await makePayload(ME.code,ME.branch,'GO','GUARD');QR={at:Date.now(),txt,msg:''};
+  try{const txt=await makePayload(ME.code,ME.branch,'GO',g.w?'GUARDW':'GUARD');QR={at:Date.now(),txt,msg:''};
     box.dataset.k='qr';box.innerHTML='<div class="qr">'+qrSvg(txt)+'</div><b>SHOW THIS TO THE GUARD TO SCAN</b><div class="muted" style="margin-top:4px">A new QR every second — it works only for a few seconds and only once. A screenshot or a QR sent by chat does NOT work.</div>';box.setAttribute('data-qr',txt)}
   catch(e){box.dataset.k='err';box.innerHTML='<div class="warn">'+esc(e.message)+'</div>'}}
 async function paintBreak(){if(!ME||!$('brkD').open||Date.now()-BRK.at<60000)return;try{$('brkQr').innerHTML=qrSvg(await makePayload(ME.code,ME.branch,'EMP','NA'));BRK.at=Date.now()}catch(e){$('brkQr').innerHTML='<i>'+esc(e.message)+'</i>'}}
@@ -1810,7 +1816,7 @@ window.addEventListener('online',()=>{syncClock();sync(false)});
   if(ls('rustica_r167_hrdevice_pin_flag')==='1'||ls('r182_device_role')==='HR'){gate('<h2>THIS IS AN HR DEVICE</h2><p style="font:700 13.5px Arial">RCADS Lite is for employees only.</p><a class="btn" href="https://jovilitofetizanan-hub.github.io/rustica-rcads-web/" style="text-decoration:none">OPEN THE FULL RCADS</a>');return}
   showGate();sync(false).then(()=>{if(ME)paintStatus()})})();
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})})}
-window.__lite={version:'L3'};
+window.__lite={version:'L4'};
 })();
 </script>
 </body>
