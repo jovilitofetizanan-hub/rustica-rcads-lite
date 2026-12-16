@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-lite-192.png">
 <link rel="apple-touch-icon" href="icon-lite-192.png">
-<title>RCADS Lite — L1 (TEST)</title>
+<title>RCADS Lite — L3 (TEST)</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#3d2615;color:#3a2210;font-family:Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -52,6 +52,243 @@ details summary{cursor:pointer;font:800 13px Arial;color:#5b3519;padding:6px 0}
 #gate .who{background:#f1e4cf;border-radius:12px;padding:10px;font:900 15px Arial}
 #gate .who small{display:block;font:700 11.5px Arial;color:#7a5a3a;margin-top:3px}
 #gate .msg{min-height:18px;font:800 12.5px Arial;color:#a1281f;margin-top:8px}
+#dtrBox{padding:10px;overflow:hidden}#idBox{overflow:hidden}
+.lock{text-align:center;padding:22px 10px;font:800 14px/1.5 Arial;color:#5b3519}.lock b{display:block;font-size:16px;margin-bottom:6px}
+#idBox .r167-pair{transform-origin:top left}
+
+.r167-card{position:relative;overflow:hidden;background:#fff;border-radius:3.2mm;font-family:Arial,Helvetica,sans-serif;color:#3d2615;box-shadow:0 2px 10px rgba(0,0,0,.18);-webkit-print-color-adjust:exact;print-color-adjust:exact;flex:0 0 auto}
+.r167-card.port{width:54mm;height:85.6mm}.r167-card.land{width:85.6mm;height:54mm}
+.r167-card *{box-sizing:border-box}
+.r167-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.r167-defbg{position:absolute;inset:0;background:linear-gradient(180deg,#fffaf2 0%,#f6ead6 100%)}
+.r167-band{position:absolute;left:0;right:0;top:0;height:15mm;background:linear-gradient(135deg,#4b2a18,#2f1b10);display:flex;align-items:center;gap:2mm;padding:0 3mm;color:#d9b875}
+.r167-band img{width:10.5mm;height:10.5mm;border-radius:50%;object-fit:cover}
+.r167-band b{display:block;font-family:Georgia,serif;font-size:4.6mm;letter-spacing:.6mm;color:#e7c98a}
+.r167-band span{display:block;font-size:1.7mm;letter-spacing:.25mm;color:#f3e5ca}
+.r167-band.thin{height:9mm;justify-content:center}.r167-band.thin b{font-family:Arial,sans-serif;font-size:2mm;letter-spacing:.15mm;white-space:nowrap}
+.r167-foot{position:absolute;left:0;right:0;bottom:0;height:3.2mm;background:linear-gradient(90deg,#c8862a,#e7c98a,#c8862a)}
+.r167-photo{position:absolute;left:14.3mm;top:18mm;width:25.4mm;height:25.4mm;border:.7mm solid #fff;outline:.25mm solid #c8862a;background:#eee;display:flex;align-items:center;justify-content:center;font-size:2.4mm;color:#999;text-align:center;font-weight:700}
+.r167-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.r167-name{position:absolute;left:2mm;right:2mm;top:45.3mm;text-align:center;font-size:3.25mm;font-weight:900;text-transform:uppercase;line-height:1.1}
+.r167-pos{position:absolute;left:2mm;right:2mm;top:50.2mm;text-align:center;font-size:2.4mm;font-weight:800;color:#9b5a1a;text-transform:uppercase}
+.r167-br{position:absolute;left:2mm;right:2mm;top:53.6mm;text-align:center;font-size:1.9mm;font-weight:700;letter-spacing:.2mm;text-transform:uppercase}
+.r167-rid{position:absolute;left:2mm;right:2mm;top:58.6mm;text-align:center;line-height:1.05}
+.r167-rid small{display:block;font-size:1.7mm;font-weight:800;letter-spacing:.3mm;color:#6d5845}
+.r167-rid b{display:block;font-size:5.8mm;letter-spacing:.5mm;color:#2f1b10;margin-top:.4mm}
+.r167-rid span{display:block;font-size:1.9mm;color:#6d5845;font-weight:700}
+.r167-sig{position:absolute;left:11mm;right:11mm;top:69.5mm;height:11mm;text-align:center}
+.r167-sig img{position:absolute;left:0;right:0;margin:auto;bottom:3mm;max-width:100%;max-height:8mm}
+.r167-sig i{position:absolute;left:0;right:0;bottom:2.4mm;border-top:.25mm solid #3d2615}
+.r167-sig small{position:absolute;left:0;right:0;bottom:0;font-size:1.6mm;color:#6d5845}
+.r167-card.tpl .r167-name,.r167-card.tpl .r167-pos,.r167-card.tpl .r167-br,.r167-card.tpl .r167-rid,.r167-card.tpl .r167-emg,.r167-card.tpl .r167-valid,.r167-card.tpl .r167-hrsig{text-shadow:0 0 .6mm #fff,0 0 .6mm #fff}
+/* back */
+.r167-emg{position:absolute;left:3mm;right:3mm;top:11.5mm;line-height:1.25}
+.r167-emg small{display:block;font-size:1.75mm;font-weight:900;color:#a1281f;letter-spacing:.1mm}
+.r167-emg b{display:block;font-size:2.9mm;margin-top:.8mm;text-transform:uppercase}
+.r167-emg span{display:block;font-size:2.15mm}
+.r167-qr{position:absolute;left:3mm;top:37mm;width:20mm;height:20mm;background:#fff}
+.r167-qr svg{width:100%;height:100%;display:block}
+.r167-valid{position:absolute;left:25mm;right:2.5mm;top:38mm;font-size:1.95mm;line-height:1.5}
+.r167-valid span{display:block}.r167-valid .vu{margin-top:.6mm;padding:.6mm 1mm;background:#4b2a18;color:#ffd38a;border-radius:.8mm;text-shadow:none!important}
+.r167-hrsig{position:absolute;left:4mm;right:4mm;top:58mm;text-align:center;line-height:1.15}
+.r167-hrsig i{display:block;width:30mm;margin:0 auto .8mm;border-top:.25mm solid #3d2615}
+.r167-hrsig b{display:block;font-size:2.3mm}.r167-hrsig small{font-size:1.7mm;color:#6d5845}
+.r167-prop{position:absolute;left:3mm;right:3mm;bottom:5mm;text-align:center;font-size:1.6mm;color:#6d5845;font-style:italic;line-height:1.25}
+/* landscape layouts */
+.r167-card.land .r167-band{height:11mm}.r167-card.land .r167-band img{width:8mm;height:8mm}
+.r167-card.land .r167-photo{left:4mm;top:14mm;width:25.4mm;height:25.4mm}
+.r167-card.land .r167-name,.r167-card.land .r167-pos,.r167-card.land .r167-br,.r167-card.land .r167-rid{left:32mm;right:3mm;text-align:left}
+.r167-card.land .r167-name{top:14mm}.r167-card.land .r167-pos{top:19mm}.r167-card.land .r167-br{top:22.5mm}.r167-card.land .r167-rid{top:26.5mm}
+.r167-card.land .r167-sig{left:32mm;right:6mm;top:38mm}
+.r167-card.land.back .r167-emg{right:28mm;top:11mm}
+.r167-card.land.back .r167-qr{left:auto;right:4mm;top:11mm}
+.r167-card.land.back .r167-valid{left:3mm;right:auto;width:46mm;top:31mm}
+.r167-card.land.back .r167-hrsig{left:auto;right:3mm;width:34mm;top:31mm}
+.r167-card.land.back .r167-prop{bottom:4.2mm}
+.r167-stamp{position:absolute;left:-10mm;right:-10mm;top:42%;transform:rotate(-30deg);text-align:center;font-size:4.2mm;font-weight:900;color:rgba(179,38,30,.55);border:.6mm solid rgba(179,38,30,.55);padding:1mm 0;background:rgba(255,255,255,.55);letter-spacing:.5mm}
+/* screen preview */
+.r167-pair{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.r167-scale .r167-card{zoom:.84}
+@media (min-width:700px){.r167-scale .r167-card{zoom:1}}
+.r167-panel{margin:12px 0;padding:12px;border-radius:14px;background:#fffaf2;border:1px solid #e6d3b8;color:#3d2615;font-size:12px}
+.r167-head{font-weight:900;font-size:14px;color:#4c2b17}
+.r167-st{margin:8px 0;padding:9px;border-radius:10px;font-weight:800;font-size:11.5px;text-align:center}
+.r167-st.none{background:#fff8ee;border:1px dashed #d9a441}.r167-st.pend{background:#fff3cd;color:#7a5a00}.r167-st.ok{background:#e8f4e5;color:#2d6a36}.r167-st.bad{background:#fdeceb;color:#8f3028}
+.r167-actions{display:flex;flex-direction:column;gap:6px}
+.r167-btn{display:block;width:100%;border:0;border-radius:11px;padding:12px;background:#5b3519;color:#fff;font-weight:900;font-size:12.5px;cursor:pointer;min-height:auto!important}
+.r167-btn:disabled{opacity:.45}
+.r167-mini{border:0;border-radius:8px;padding:7px 10px;background:#5b3519;color:#fff;font-weight:800;font-size:10.5px;cursor:pointer;min-height:auto!important}
+.r167-mini.light{background:#fff;color:#5b3519;border:1px solid #c9a77a}.r167-mini.red{background:#a1281f}
+.r167-upd{margin-top:10px;border-top:1px solid #e6d3b8;padding-top:8px}
+.r167-upd summary{font-weight:900;cursor:pointer;color:#5b3519;font-size:12px;padding:6px 0}
+.r167-form label{display:block;font-size:10.5px;font-weight:800;color:#6d5845;margin:8px 0 3px}
+.r167-form input:not([type=file]){width:100%;box-sizing:border-box;border:1px solid #d9c3a3;border-radius:8px;padding:9px;font-size:13px}
+.r167-form input[type=file]{font-size:11px;max-width:100%}
+.r167-pad{width:100%;height:auto;aspect-ratio:3/1;background:#fff;border:1.5px dashed #9b5a1a;border-radius:10px;display:block}
+.r167-row{display:flex;gap:8px;align-items:center;margin-top:5px;flex-wrap:wrap}
+.r167-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.r167-info{min-height:15px;font-size:11px;font-weight:800;margin-top:6px}
+.r167-note{font-size:10px;color:#7a6450;margin-top:6px}
+.r167-form .r167-btn{margin-top:10px}
+.r167-hr{margin-top:16px}
+.r167-tplrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0;font-size:11px}
+.r167-tplrow label{display:block;font-weight:800;font-size:10px;color:#6d5845;margin-bottom:3px}
+.r167-tplinfo{grid-column:1/-1;font-size:10.5px;color:#6d5845}
+.r167-approve{display:flex;flex-direction:column;gap:6px;margin-top:8px;text-align:left}
+.r167-approve label{font-size:11px;font-weight:800}.r167-approve select{width:100%;padding:8px;border-radius:8px;border:1px solid #d9c3a3;margin-top:3px}
+#r167Detail .r167-pair{margin:8px 0}
+.r167-find{margin:6px 0 10px;padding:10px;border-radius:10px;background:#fff8ee;border:1px solid #e6c58f}.r167-find label{display:block;font-size:10.5px;font-weight:900;color:#6d5845;margin-bottom:4px}.r167-find input{flex:1;min-width:180px;padding:9px;border:1px solid #d9c3a3;border-radius:8px;font-size:13px}
+.r167-ridtag{color:#9b5a1a}
+.r167-hrsig img{display:block;max-width:34mm;max-height:9mm;margin:0 auto -1.5mm;position:relative}
+.r167-hrsigbox{border:1px solid #e6d3b8;border-radius:12px;padding:10px;margin:8px 0;background:#fffaf2}
+.r167-hrsig-h{font-weight:900;font-size:12px;color:#5b3519;margin-bottom:6px}
+.r167-hrsig-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;align-items:start}
+@media(max-width:760px){.r167-hrsig-grid{grid-template-columns:1fr}}
+.r167-hrsig-grid label{display:block;font-size:10px;font-weight:900;color:#6d5845;margin:6px 0 3px}
+.r167-hrsig-grid input:not([type=file]){width:100%;box-sizing:border-box;border:1px solid #d9c3a3;border-radius:8px;padding:8px;font-size:12px}
+.r167-hrsig-prev{min-height:90px;border:1px dashed #c9a77a;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;padding:8px;color:#a89683;font-size:11px}
+.r167-hrsig-prev img{max-width:100%;max-height:120px}
+
+
+/* R191 Rustica ID design — positions as % of the 638×1011 design (54 × 85.6 mm) */
+.r167-card.r191{background:#f7f0e7;font-family:"DejaVu Sans",Verdana,Arial,Helvetica,sans-serif;color:#7e3d00}
+.r191 .r191-photo{position:absolute;left:29.62%;top:36.2%;width:40.91%;height:24.33%;overflow:hidden;background:#ece5db;display:flex;align-items:center;justify-content:center;text-align:center;font-size:2mm;font-weight:700;color:#9b8a77}
+.r191 .r191-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.r191 .r191-name{position:absolute;left:3%;right:3%;top:62.9%;height:5.2%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;white-space:nowrap;letter-spacing:.05mm}
+.r191 .r191-pos{position:absolute;left:5%;right:5%;top:69.2%;height:3.3%;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.r191 .r191-v{position:absolute;right:5%;height:3.2%;display:flex;align-items:center;font-size:1.95mm;white-space:nowrap;overflow:hidden}
+.r191 .r191-code{left:38.1%;top:77.15%}
+.r191 .r191-br{left:38.1%;top:81.7%}
+.r191 .r191-valid{left:43.6%;top:86.05%;font-size:1.85mm}
+.r191 .r191-emg{position:absolute;left:45.6%;right:10.4%;top:27.6%;height:3.4%;line-height:1.05;display:flex;align-items:center;white-space:nowrap;overflow:hidden;color:#3d2615;font-weight:700}
+.r191 .r191-emg.two{white-space:normal;align-items:center}
+.r191 .r191-esig{position:absolute;left:47%;right:10.4%;top:32.1%;height:4.3%;display:flex;align-items:flex-end;justify-content:center}
+.r191 .r191-esig img,.r191 .r191-hrsig img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+.r191 .r191-qr{position:absolute;left:24.6%;top:45.2%;width:50.8%;height:32.05%}
+.r191 .r191-qr svg{width:100%;height:100%;display:block}
+.r191 .r191-band{position:absolute;left:8%;right:8%;top:90.3%;height:7.6%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:3mm;letter-spacing:.2mm;white-space:nowrap;color:#7e3d00}
+.r191 .r191-rid{position:absolute;left:5%;right:5%;top:81.3%;height:2.6%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.85mm;white-space:nowrap}
+.r191 .r191-hrsig{position:absolute;left:47.8%;right:10.4%;top:83.4%;height:5.5%;display:flex;align-items:flex-end;justify-content:center}
+.r191 .r191-hrname{position:absolute;left:10.5%;right:10.4%;top:89.6%;text-align:center;line-height:1.25}
+.r191 .r191-hrname b{display:block;font-size:1.35mm}
+.r191 .r191-hrname small{display:block;font-size:1.05mm;color:#6b4a2f}
+
+'+css+'\nbody{margin:8mm;font-family:Arial,sans-serif;background:#fff}.r167-printrow{display:flex;gap:6mm;flex-wrap:wrap}.r167-printrow .r167-card{outline:0.2mm dashed #999;outline-offset:1.5mm}.r167-help{font:11px Arial;color:#444;margin-bottom:6mm;max-width:170mm}@page{size:A4;margin:8mm}@media print{.r167-help button,.r167-help{display:none}}
+
+/* R255 Rustica ID — light brown top & bottom, green border and labels (54 × 85.6 mm) */
+.r167-card.r255{background:#f8f1e4;color:#3d2615;font-family:"DejaVu Sans",Verdana,Arial,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.r167-card.r255::after{content:"";position:absolute;inset:0;border:.6mm solid #2f6b3a;border-radius:3.2mm;pointer-events:none;z-index:6}
+.r255 .r255-top{position:absolute;left:0;right:0;top:0;height:25mm;background:linear-gradient(135deg,#d9b98a,#b98f58)}
+.r255.back .r255-top{height:7mm}
+.r255 .r255-slot{position:absolute;top:2mm;left:50%;transform:translateX(-50%);width:10mm;height:2mm;border-radius:1.2mm;background:rgba(0,0,0,.18)}
+.r255 .r255-logo{position:absolute;top:5.6mm;left:50%;transform:translateX(-50%);width:16mm;height:16mm;filter:drop-shadow(0 .3mm .5mm rgba(0,0,0,.3))}
+.r255 .r255-photo{position:absolute;top:23.4mm;left:50%;transform:translateX(-50%);width:22mm;height:26.6mm;border-radius:2mm;overflow:hidden;background:#ece5db;border:.75mm solid #f8f1e4;box-shadow:0 0 0 .5mm #c8862a;display:flex;align-items:center;justify-content:center;text-align:center;font-size:2mm;font-weight:700;color:#9b8a77}
+.r255 .r255-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.r255 .r255-name{position:absolute;left:3mm;right:3mm;top:51.6mm;height:5mm;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Georgia,"DejaVu Serif",serif;font-weight:700;color:#3d2615;white-space:nowrap}
+.r255 .r255-pos{position:absolute;left:3mm;right:3mm;top:56.8mm;height:3mm;display:flex;align-items:center;justify-content:center;color:#2f6b3a;letter-spacing:.35mm;white-space:nowrap}
+.r255 .r255-line{position:absolute;left:6.5mm;right:6.5mm;top:60.6mm;height:.2mm;background:#c8a46a}
+.r255 .r255-grid{position:absolute;left:5.5mm;right:5mm;top:62.4mm;display:grid;grid-template-columns:17mm 1fr;row-gap:.55mm;font-size:1.95mm;line-height:1.2}
+.r255 .r255-grid b{color:#2f6b3a;font-weight:700;text-align:center}.r255 .r255-grid span{text-align:center;white-space:nowrap;overflow:hidden}
+.r255 .r255-band{position:absolute;left:0;right:0;bottom:0;height:7.7mm;background:linear-gradient(135deg,#d9b98a,#b98f58);display:flex;align-items:center;justify-content:center;font-family:Georgia,"DejaVu Serif",serif;font-weight:700;font-size:2.9mm;letter-spacing:.4mm;color:#3d2615}
+.r255 .r255-in{position:absolute;left:3.6mm;right:3.6mm;top:8mm;bottom:2mm;text-align:center;font-size:1.65mm;line-height:1.3;color:#3d2615}
+.r255 .r255-h{font-family:Georgia,"DejaVu Serif",serif;font-weight:700;font-size:2.25mm;color:#2f6b3a;margin-bottom:.8mm}
+.r255 .r255-hr{height:.2mm;background:#c8a46a;margin:1.4mm 0}
+.r255 .r255-kv{display:grid;grid-template-columns:15mm 1fr;gap:.6mm 1mm;text-align:left;align-items:center}
+.r255 .r255-kv b{font-weight:700}
+.r255 .r255-esig{height:4.5mm;border-bottom:.2mm solid #3d2615;display:flex;align-items:flex-end;justify-content:center}
+.r255 .r255-esig img,.r255 .r255-hrsig img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+.r255 .r255-qrh{font-weight:700;margin-top:.4mm}
+.r255 .r255-qr{width:21mm;height:21mm;margin:.8mm auto;border:.25mm solid #2f6b3a;background:#fff}
+.r255 .r255-qr svg{width:100%;height:100%;display:block}
+.r255 .r255-rid{font-weight:700;font-size:1.9mm}
+.r255 .r255-note{font-style:italic;font-size:1.35mm;color:#7a6250;margin-top:.4mm}
+.r255 .r255-hrsig{height:5mm;margin-top:1mm;display:flex;align-items:flex-end;justify-content:center}
+.r255 .r255-hrname{border-top:.2mm solid #3d2615;padding-top:.3mm}
+.r255 .r255-hrname b{display:block;font-size:1.75mm}.r255 .r255-hrname small{display:block;font-size:1.3mm;color:#5b4433}
+
+.r327-edit{margin:10px 0;padding:10px;border:2px solid #b07a3c;border-radius:12px;background:#fff;text-align:left}.r327-edit summary{font-weight:900;font-size:13px;color:#5b3519;cursor:pointer}.r327-edit summary b{color:#a1281f}.r327-edit .r167-form input{width:100%;box-sizing:border-box}
+
+/* R364 — ID: bigger round logo (almost touching the line), RESTAURANT bold + as dark as rustica */
+.r313-head{top:3.4mm!important;height:17.2mm!important;left:2.8mm!important}
+.r313-logo{width:17.2mm!important;height:17.2mm!important;flex:0 0 17.2mm!important}
+.r313-txt span{font-weight:700!important;color:#3d2615!important}
+.r255-pos{font-weight:800!important;color:#000!important}
+.r255-grid{left:3.5mm!important;right:3.5mm!important;top:62.6mm!important;grid-template-columns:20mm 1fr!important;row-gap:1.1mm!important;font-size:2.6mm!important}
+.r255-grid span{font-weight:700;color:#2b1a0e}
+
+.r373-card,.r373-dtr{background:#fffaf2;border:1px solid #d8bfa1;border-radius:12px;padding:12px;margin:12px 0;color:#3d2615;font:13px Arial,sans-serif}.r373-card h3,.r373-dtr h3{font-size:16px;margin:3px 0 10px}.r373-card label{display:block;margin:8px 0}.r373-card select,.r373-card input{box-sizing:border-box;max-width:100%;width:100%;padding:9px}.r373-card button{background:#365d36;color:white;border:0;border-radius:8px;padding:10px;margin:5px 4px 5px 0;font-weight:bold}.r373-badge{background:#9a351f;color:#fff;border-radius:12px;padding:2px 6px;font-size:11px}.r373-request{padding:10px;border-bottom:1px solid #d8bfa1;line-height:1.7}.r373-scroll{overflow:auto;max-height:480px}.r373-scroll table{border-collapse:collapse;width:100%;font-size:12px}.r373-scroll td,.r373-scroll th{border:1px solid #ccb89c;padding:7px;white-space:nowrap;text-align:left}.r373-scroll th{background:#eee0c9}.r373-dtr p{font-size:11px}.r373-card summary{cursor:pointer;padding:10px 0;font-weight:bold}.r373-date{position:sticky;left:0;background:#fffaf2}.r373-doclocked .r159-docbtns,.r373-doclocked .r159-docnote,.r373-doclocked #r159EmpBoard .r159-notice:not(.unread),.r373-doclocked #r159EmpBoard [data-r328-mine]{display:none!important}
+.r373-punches{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.r373-punches>div{padding:8px;background:#eef3e9;border:1px solid #bfd0af;border-radius:8px}.r373-punches small,.r373-punches b{display:block}.r373-punches b{margin-top:5px;font-size:13px}@media(max-width:600px){.r373-punches{grid-template-columns:repeat(2,1fr)}}
+.r373-duty-modal{position:fixed;inset:0;z-index:2147483646;background:#24170ee8;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}.r373-duty-modal>.r373-card{width:100%;max-width:440px;box-sizing:border-box}.r373-duty-modal select{font-size:16px;min-height:44px}
+.r373-hr-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px;margin:10px 0 16px;border:2px solid #c9a46a;border-radius:12px;background:#fffaf2}.r373-hr-shortcuts>b{grid-column:1/-1;font-size:14px;color:#4c2b17}.r373-hr-shortcuts button{min-height:48px!important;width:100%;margin:0!important;padding:10px 8px!important;background:#4c2b17!important;color:#fff!important;border:0;border-radius:8px;font-size:13px!important;font-weight:700;white-space:normal;line-height:1.3}.r159-hr-card{scroll-margin-top:16px}@media(max-width:600px){.r373-hr-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Rotate the complete protected reader when native orientation is unavailable. */
+#r159Reader.r376-rotated .r159-reader-box,#r328Pm.r376-rotated .r328-box{position:fixed!important;left:50%!important;top:50%!important;width:100vh!important;width:100dvh!important;height:100vw!important;height:100dvw!important;max-width:none!important;max-height:none!important;margin:0!important;border-radius:0!important;transform:translate(-50%,-50%) rotate(90deg)!important;transform-origin:center!important}
+
+#r377View{position:fixed;right:8px;bottom:70px;z-index:2147480001;display:flex;gap:4px;align-items:center;padding:5px;border-radius:10px;background:#fffaf2;color:#4c2b17;box-shadow:0 2px 10px #0005;font:11px Arial}#r377View button{padding:9px 8px;border:1px solid #b99461;border-radius:7px;background:#fff;color:#4c2b17;font-weight:bold}#r377View button[aria-pressed="true"]{background:#4c2b17;color:white}.r354-tools [data-r354="rot"]{font-size:11px}
+
+/* Document controls must stay above the HR attendance counters (2147483200). */
+#r159Reader{z-index:2147483350!important}
+
+/* One scrolling surface for desktop HR layout on a narrow screen, with either menu state. */
+@media(max-width:900px){
+#simpleHrAdminModal:not(.r178-m){overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+#simpleHrAdminModal:not(.r178-m) .rcads-hr-shell{height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;margin-bottom:100px!important}
+#simpleHrAdminModal:not(.r178-m) .rcads-hr-layout{display:block!important;height:auto!important;min-height:0!important}
+#simpleHrAdminModal:not(.r178-m) .rcads-hr-main{height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important}
+}
+
+.r373-dtr .r373-scroll tr.r390-dayoff > td{background:#fff0a8!important;color:#3d2615!important}.r373-dtr .r373-scroll tr.r390-dayoff > td.r373-date{background:#ffe071!important;border-left:5px solid #a66b00}.r390-dayoff-label{display:inline-block;margin-top:4px;padding:4px 8px;border-radius:4px;background:#634200;color:#fff;font-size:12px;font-weight:900}
+
+
+#r415Week{margin:12px 0;padding:12px;border-radius:14px;background:#fffaf2;border:2px solid #2f6b3a;color:#3d2615}
+#r415Week .h{font-weight:900;font-size:13.5px;color:#2f6b3a;letter-spacing:.3px;margin-bottom:6px}
+#r415Week .r{display:flex;justify-content:space-between;gap:8px;padding:7px 4px;border-top:1px dashed #d8bfa1;font-size:13px}
+#r415Week .r:first-of-type{border-top:0}#r415Week .r b{color:#3a2210}#r415Week .r span{font-weight:900;text-align:right}
+#r415Week .r.td{background:#eef7ef;border-radius:8px}#r415Week .r.off span{color:#8c1d14}#r415Week small{color:#7a5a3d;font-size:11px;display:block}
+
+
+/* closed app: no Code of Discipline, Core Values, Organizational Chart or Memo Circulars library (they open again after TIME IN) */
+body.r330-locked:not(.r417-docopen) #employeeSimplePanel [data-r159-doc],body.r330-locked:not(.r417-docopen) #employeeSimplePanel [data-r159-mc],body.r330-locked:not(.r417-docopen) #employeeSimplePanel [data-r328-lib],
+body.r373-doclocked #employeeSimplePanel [data-r159-doc],body.r373-doclocked #employeeSimplePanel [data-r159-mc],body.r373-doclocked #employeeSimplePanel [data-r328-lib]{display:none!important}
+
+.r373-dtr .r373-scroll{max-height:72vh}.r373-dtr .r373-scroll table{border-collapse:separate;border-spacing:0}
+.r373-dtr .r373-scroll th,.r373-dtr .r373-scroll td{white-space:nowrap}.r529-edge{box-shadow:3px 0 0 rgba(76,43,23,.35)}
+
+/* R492 — RUSTICA ID: GREEN + GOLD design (green header with gold wave, gold body, green footer) */
+.r167-card.r255{background:radial-gradient(ellipse at 50% 38%,#fdf0c6 0%,#f7dc95 45%,#ecc56f 100%)!important;color:#2b1a0e!important}
+.r167-card.r255::after{border:.55mm solid #2e6a17!important;box-shadow:inset 0 0 0 .45mm #fff8e0}
+.r255 .r255-top.r313-top{height:23mm!important;background:radial-gradient(ellipse at 72% 38%,#a6cc45 0%,#5f9a22 42%,#2c6812 100%)!important;border-bottom:0!important}
+.r255 .r255-top.r313-top::after{content:"";position:absolute;left:0;right:0;bottom:-2.4mm;height:6.2mm;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20540%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20x2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23b8861c%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23f7d76a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c8951f%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22f%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f5d991%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f5d991%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f5d991%22%20stop-opacity%3D%220%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M0%2046%20C140%2020%20300%2018%20540%2032%20L540%2060%20L0%2060%20Z%22%20fill%3D%22url%28%23f%29%22/%3E%3Cpath%20d%3D%22M0%2034%20C140%206%20300%206%20540%2022%20L540%2032%20C300%2018%20140%2020%200%2046%20Z%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.r255 .r313-head{top:3.2mm!important;height:16mm!important;left:3mm!important;gap:1.8mm!important}
+.r255 .r313-logo{width:16mm!important;height:16mm!important;flex:0 0 16mm!important;border-radius:50%;box-shadow:0 0 0 .45mm #e7bf55,0 .4mm 1mm rgba(0,0,0,.45);filter:none!important}
+.r255 .r313-txt{border-left:.3mm solid rgba(255,236,170,.9);padding-left:1.8mm}
+.r255 .r313-txt b{color:#3a1d0a!important;font-size:7.6mm!important;letter-spacing:0!important;text-shadow:0 .2mm 0 rgba(255,255,255,.25)}
+.r255 .r313-txt span{color:#3a1d0a!important;font-weight:700!important;font-size:2.3mm!important;letter-spacing:.5mm!important;margin-top:.6mm!important}
+.r255 .r255-slot{background:rgba(255,255,255,.9)!important;box-shadow:inset 0 .2mm .4mm rgba(0,0,0,.35)}
+.r255 .r255-photo{top:24.6mm!important;border:.7mm solid #2e6a17!important;box-shadow:0 0 0 .35mm #fff8e0,0 .4mm 1mm rgba(0,0,0,.25)!important;border-radius:2.2mm!important;background:#fff!important}
+.r255 .r255-name{color:#2b1a0e!important;top:52.2mm!important}
+.r255 .r255-pos{color:#1f6418!important;font-weight:800!important;top:57.2mm!important;letter-spacing:.3mm!important}
+.r255 .r255-line{background:#2e6a17!important;top:61mm!important;height:.25mm!important}
+.r255 .r255-grid b{color:#2b1a0e!important;font-weight:800!important}
+.r255 .r255-grid span{color:#2b1a0e!important;font-weight:800!important}
+.r255 .r255-band{height:8.2mm!important;background:linear-gradient(180deg,#3d7d1c 0%,#2a6312 100%)!important;color:#fff!important;font-size:3.7mm!important;letter-spacing:.7mm!important;border-top:.35mm solid #e7bf55}
+/* back */
+.r255.back .r255-top{height:8mm!important;background:radial-gradient(ellipse at 50% 0%,#5f9a22 0%,#2c6812 100%)!important;border-radius:0 0 50% 50%/0 0 2.6mm 2.6mm}
+.r255 .r255-in{top:9.4mm!important;color:#2b1a0e!important}
+.r255 .r255-h{color:#1f5a12!important;font-size:2.3mm!important}
+.r255 .r255-hr{background:#2b1a0e!important;height:.18mm!important}
+.r255 .r255-qr{border:.45mm solid #2e6a17!important}
+.r255 .r255-note{color:#2b1a0e!important}
+@media print{.r167-card.r255{box-shadow:none!important}}
+
+
+[data-r162-go="f201"],#r174My,.r175-card,#r175Alert,#r173DashCard,.r178-alert,
+[data-r177-go="r173HrSection"].r177-kpi,[data-r178-sec="r173HrSection"].r178-kpi,
+#r173HrSection #r173Summary,#r173HrSection .r167-find,#r173HrSection .r160-hr-bar,#r173HrSection .r160-hr-grid,
+#r173HrSection .r174-hid,#r173HrSection #r174SaveHidden,#r173HrSection .r559-hide,#r173HrSection details.r173-help{display:none!important}
+/* R560: HR Assistant 201 access card, gov't numbers list (201), and the '201 files' line under the database bar */
+#r330Card,#r329Hr,#r329Hra,#r173HrSection .r174-utext span{display:none!important}
+
 </style>
 </head>
 <body>
@@ -66,9 +303,9 @@ details summary{cursor:pointer;font:800 13px Arial;color:#5b3519;padding:6px 0}
       <div class="card"><details id="brkD"><summary>☕ BREAK QR — show to an authorized Head, assistant or Manager</summary><div class="qr" id="brkQr"><div class="muted">…</div></div></details></div>
       <div class="card"><div class="muted" id="syncInfo">—</div><button class="btn light" id="syncBtn" type="button">🔄 REFRESH</button><a class="btn light" style="text-align:center;text-decoration:none" href="https://jovilitofetizanan-hub.github.io/rustica-rcads-web/">Open the full RCADS</a></div>
     </section>
-    <section data-tab="dtr" class="hidden"><div class="card soon">📅 MY DTR<br><small>Coming in the next RCADS Lite test (L2). Use the full RCADS for now.</small></div></section>
-    <section data-tab="id" class="hidden"><div class="card soon">🪪 MY ID<br><small>Coming in the next RCADS Lite test (L2).</small></div></section>
-    <section data-tab="sched" class="hidden"><div class="card soon">🗓 SCHEDULE<br><small>Coming in the next RCADS Lite test (L2).</small></div></section>
+    <section data-tab="dtr" class="hidden"><div class="card" id="dtrBox"><div class="muted">Loading MY DTR…</div></div></section>
+    <section data-tab="id" class="hidden"><div class="card" id="idBox"><div class="muted">Loading MY ID…</div></div></section>
+    <section data-tab="sched" class="hidden"><div class="card" id="r415Week"><div class="muted">Loading MY SCHEDULE…</div></div></section>
   </main>
   <nav><div class="w">
     <button type="button" data-go="home" class="on"><span>🏠</span>HOME</button>
@@ -1337,8 +1574,9 @@ module.exports = QRCode;
 };
 function __require(id){if(__cache[id])return __cache[id].exports;if(!__mods[id])throw new Error('QR module '+id+' not found');var m={exports:{}};__cache[id]=m;__mods[id](m,m.exports,__require);return m.exports;}g.RCADSQRCode=__require('index');g.RCADSQRErrorCorrectLevel=__require('QRErrorCorrectLevel');})(window);
 </script>
+<script id="liteLz">var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$",e={};function t(r,o){if(!e[r]){e[r]={};for(var n=0;n<r.length;n++)e[r][r.charAt(n)]=n}return e[r][o]}var i={compressToBase64:function(r){if(null==r)return"";var n=i._compress(r,6,function(r){return o.charAt(r)});switch(n.length%4){default:case 0:return n;case 1:return n+"===";case 2:return n+"==";case 3:return n+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(n){return t(o,r.charAt(n))})},compressToUTF16:function(o){return null==o?"":i._compress(o,15,function(o){return r(o+32)})+" "},decompressFromUTF16:function(r){return null==r?"":""==r?null:i._decompress(r.length,16384,function(o){return r.charCodeAt(o)-32})},compressToUint8Array:function(r){for(var o=i.compress(r),n=new Uint8Array(2*o.length),e=0,t=o.length;e<t;e++){var s=o.charCodeAt(e);n[2*e]=s>>>8,n[2*e+1]=s%256}return n},decompressFromUint8Array:function(o){if(null==o)return i.decompress(o);for(var n=new Array(o.length/2),e=0,t=n.length;e<t;e++)n[e]=256*o[2*e]+o[2*e+1];var s=[];return n.forEach(function(o){s.push(r(o))}),i.decompress(s.join(""))},compressToEncodedURIComponent:function(r){return null==r?"":i._compress(r,6,function(r){return n.charAt(r)})},decompressFromEncodedURIComponent:function(r){return null==r?"":""==r?null:(r=r.replace(/ /g,"+"),i._decompress(r.length,32,function(o){return t(n,r.charAt(o))}))},compress:function(o){return i._compress(o,16,function(o){return r(o)})},_compress:function(r,o,n){if(null==r)return"";var e,t,i,s={},u={},a="",p="",c="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i),Object.prototype.hasOwnProperty.call(s,a)||(s[a]=f++,u[a]=!0),p=c+a,Object.prototype.hasOwnProperty.call(s,p))c=p;else{if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++),s[p]=f++,c=String(a)}if(""!==c){if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==o-1){d.push(n(m));break}v++}return d.join("")},decompress:function(r){return null==r?"":""==r?null:i._decompress(r.length,32768,function(o){return r.charCodeAt(o)})},_decompress:function(o,n,e){var t,i,s,u,a,p,c,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,a=Math.pow(2,2),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 2:return""}for(l[3]=c,i=c,v.push(c);;){if(g.index>o)return"";for(s=0,a=Math.pow(2,d),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(c=s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[c])m=l[c];else{if(c!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),i=m,0==--f&&(f=Math.pow(2,d),d++)}}};return i}();;window.LZString=LZString;</script>
 <script id="liteApp">
-/* RCADS LITE — L1 (TEST, Dec 16 2026)
+/* RCADS LITE — L3 (TEST, Dec 16 2026)
    Employee app only. READ-ONLY toward the cloud: it never writes any RCADS data.
    • Same Supabase, same device key, same personal PIN (checked exactly like the full RCADS, R160).
    • Attendance QR = the same signed RCADSPASS "GO" QR as the full RCADS (R181/R487/R505/R506): new QR every second,
@@ -1363,33 +1601,71 @@ const IDB={db:null,open(){return new Promise(res=>{try{const r=indexedDB.open('r
   get(k){return new Promise(res=>{if(!IDB.db)return res(null);try{const q=IDB.db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result??null);q.onerror=()=>res(null)}catch(e){res(null)}})},
   put(k,v){return new Promise(res=>{if(!IDB.db)return res(false);try{const tx=IDB.db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)}catch(e){res(false)}})}};
 const MEM={};   /* key -> {v (text), at (updated_at)} */
-async function memLoad(){for(const k of await keysWanted()){const r=await IDB.get('kv:'+k);if(r)MEM[k]=r}}
+/* L2: exactly the data the DTR / Schedule / ID engine reads (measured on real data) — nothing else */
+const STATIC=['rcads_persistent_schedule_library_v1','rcads_r185_transfers_v1','rcads_r190_rcps_positions_v1','rcads_r193_trainees_v1','rcads_r218_ot_v1','rcads_r228_ot_not_approved_v1','rcads_r333_mgmt_ot_v1','rcads_r404_holidays_v1','rcads_r575_start_dates_v1','rustica_srf_holiday_calendar_v1','rcads_r167_emptype_v1','rcads_r167_id_template_v1','rcads_r171_hr_signature_v1','rcads_r303_ceo_sig_v1'];
+const RX_MASTER=/^rustica_[a-z_]+_employee_master_v1$/,RX_CUT=/^rustica_[a-z_]+_active_cutoff_v1$/;
+const PER=['rustica_srf_local_attendance_','rcads_r347_hd_','rcads_r348_ob_'];
+const nmKey=n=>String(n||'').toUpperCase().replace(/[^A-Z]+/g,' ').trim().split(/\s+/).filter(Boolean).sort().join(' ');
+let MYCODES=null,ENGCODES=[];   /* my code + the codes with my same name (old codes before regularization / transfer) */
+function myCodes(){const d=device();const me=U(d&&d.c);if(!me)return [];
+  const names={};let mine='';
+  Object.keys(MEM).filter(k=>RX_MASTER.test(k)).forEach(k=>{const L=val(k);(Array.isArray(L)?L:[]).forEach(e=>{if(!e||!e.code)return;const n=nmKey(e.name);(names[n]=names[n]||new Set()).add(U(e.code));if(U(e.code)===me)mine=n})});
+  const set=new Set([me]);if(mine&&names[mine])names[mine].forEach(c=>set.add(c));ENGCODES.forEach(c=>set.add(U(c)));return [...set].sort()}
+function wanted(k){if(k===ACCESS||k===GEO||STATIC.includes(k)||RX_MASTER.test(k)||RX_CUT.test(k))return true;
+  const d=device();if(d&&d.c&&k==='rcads_r167_idcard_'+U(d.c).replace('-','_'))return true;
+  const codes=MYCODES||myCodes();return PER.some(p=>k.startsWith(p)&&codes.includes(U(k.slice(p.length))))}
+/* L3: the exact keys Lite needs, as LIKE patterns for the cloud ( \_ = a real underscore ) */
+function likePatterns(){const e=k=>k.replace(/[\\%_]/g,m=>'\\'+m);const d=device();const L=[ACCESS,GEO,...STATIC].map(e);
+  L.push('rustica\\_%\\_employee\\_master\\_v1','rustica\\_%\\_active\\_cutoff\\_v1');
+  if(d&&d.c)L.push(e('rcads_r167_idcard_'+U(d.c).replace('-','_')));
+  (MYCODES||myCodes()).forEach(c=>PER.forEach(p=>L.push(e(p+c))));return L}
+async function memLoad(){ENGCODES=(await IDB.get('lite_engine_codes'))||[];const keys=(await IDB.get('lite_keys'))||[];for(const k of keys){const r=await IDB.get('kv:'+k);if(r)MEM[k]=r}MYCODES=myCodes()}
+async function memPut(k,rec){MEM[k]=rec;await IDB.put('kv:'+k,rec)}
+async function memSaveIndex(){await IDB.put('lite_keys',Object.keys(MEM))}
 function val(k){const r=MEM[k];if(!r)return null;try{return JSON.parse(r.v)}catch(e){return null}}
 
 /* ---------- who am I (the phone's own RCADS link, set by the full RCADS) ---------- */
 function device(){return lsJ(DEVICE,null)}
 function cfg(){const c=lsJ('rcads_cloud_config_v1',{})||{};return {url:String(c.url||DEF_URL).trim(),key:String(c.publishableKey||c.anonKey||DEF_KEY).trim(),
   secret:String(ls('r182_device_key')||c.syncSecret||'').trim(),branch:U(ls('r182_device_branch')||c.branch||'SAN_RAFAEL')}}
-async function keysWanted(){const d=device();const k=[ACCESS,GEO];if(d&&d.c)k.push('rustica_srf_local_attendance_'+U(d.c));return k}
+
+/* ---------- L2: first open on Android — take what the full RCADS already saved on this phone (read only, nothing is changed there) ---------- */
+const LZ_MARK='\u0001LZ1:';
+function oldRead(k){let raw=null;try{raw=localStorage.getItem(k)}catch(e){return null}if(raw==null)return null;
+  if(raw.slice(0,5)===LZ_MARK){try{const v=window.LZString.decompressFromUTF16(raw.slice(5));return v==null?null:v}catch(e){return null}}
+  if(raw.charCodeAt(0)===1)return null;   /* a picture still kept in the full RCADS "big storage" — Lite gets it from the cloud */
+  return raw}
+async function seedFromOld(){let n=0;const keys=[];try{for(let i=0;i<localStorage.length;i++)keys.push(localStorage.key(i))}catch(e){return 0}
+  MYCODES=null;const two=[keys.filter(k=>RX_MASTER.test(k)),keys];
+  for(const list of two){for(const k of list){if(MEM[k]||!wanted(k))continue;const v=oldRead(k);if(v==null)continue;await memPut(k,{v,at:''});n++}MYCODES=myCodes()}
+  if(n)await memSaveIndex();return n}
 
 /* ---------- cloud (read only) ---------- */
 async function rpc(name,body){const C=cfg();const r=await fetch(C.url+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:C.key,Authorization:'Bearer '+C.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
   const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){d=t}if(!r.ok)throw new Error((d&&(d.message||d.error))||t||('HTTP '+r.status));return d}
-let SYNC={busy:null,at:0,err:''};
+let SYNC={busy:null,at:0,err:'',mode:''};
 async function sync(force){
   if(SYNC.busy)return SYNC.busy;
   SYNC.busy=(async()=>{const C=cfg();if(!C.secret||C.secret.length<8){SYNC.err='This phone is not linked to RCADS yet.';return false}
     if(!navigator.onLine){SYNC.err='Offline — showing saved data.';return false}
-    const want=new Set(await keysWanted());const SK='lite_since_'+C.branch,FK='lite_full_'+C.branch;
+    const SK='lite_since_'+C.branch,FK='lite_full_'+C.branch;
     const since=(await IDB.get(SK))||'',fullAt=+(await IDB.get(FK))||0;let rows=null;
+    const sig=JSON.stringify(MYCODES||myCodes());const sigChanged=sig!==((await IDB.get('lite_codes_sig'))||'');
     try{
-      if(!force&&since&&Date.now()-fullAt<7*864e5){try{rows=await rpc('rustica_rcads_list_kv_since',{p_branch_code:C.branch,p_sync_secret:C.secret,p_since:new Date((Date.parse(since)||0)-15*60e3).toISOString()})}catch(e){rows=null}}
-      if(rows===null){rows=await rpc('rustica_rcads_list_kv',{p_branch_code:C.branch,p_sync_secret:C.secret});await IDB.put(FK,Date.now())}
-      let mx=Date.parse(since)||0;
-      for(const r of (Array.isArray(rows)?rows:[])){const k=String(r&&r.data_key||''),t=String(r&&r.updated_at||'');const tt=Date.parse(t)||0;if(tt>mx)mx=tt;
-        if(!want.has(k))continue;const cur=MEM[k];if(cur&&cur.at&&t&&t<=cur.at)continue;MEM[k]={v:String(r.data_value??''),at:t};await IDB.put('kv:'+k,MEM[k])}
+      const inc=!force&&!sigChanged&&since&&Date.now()-fullAt<7*864e5,sinceIso=inc?new Date((Date.parse(since)||0)-15*60e3).toISOString():null;
+      /* L3: ask the cloud for MY data only (small download). If the cloud does not have the Lite function yet, use the old way. */
+      const liteOff=+(await IDB.get('lite_rpc_off'))||0;
+      if(Date.now()-liteOff>6*36e5){try{rows=await rpc('rustica_rcads_lite_kv',{p_branch_code:C.branch,p_sync_secret:C.secret,p_like:likePatterns(),p_since:sinceIso});if(!inc)await IDB.put(FK,Date.now());SYNC.mode='MY DATA ONLY'}
+        catch(e){rows=null;if(/rustica_rcads_lite_kv|PGRST202|does not exist|404/i.test(String(e.message||e)))await IDB.put('lite_rpc_off',Date.now());else throw e}}
+      if(rows===null&&inc){try{rows=await rpc('rustica_rcads_list_kv_since',{p_branch_code:C.branch,p_sync_secret:C.secret,p_since:sinceIso});SYNC.mode='BRANCH'}catch(e){rows=null}}
+      if(rows===null){rows=await rpc('rustica_rcads_list_kv',{p_branch_code:C.branch,p_sync_secret:C.secret});await IDB.put(FK,Date.now());SYNC.mode='BRANCH'}
+      rows=Array.isArray(rows)?rows:[];let mx=Date.parse(since)||0,changed=0;
+      const take=async r=>{const k=String(r&&r.data_key||''),t=String(r&&r.updated_at||'');if(!wanted(k))return;const cur=MEM[k];if(cur&&cur.at&&t&&(Date.parse(t)||0)<=(Date.parse(cur.at)||0)&&cur.v===String(r.data_value??''))return;if(cur&&cur.at&&t&&(Date.parse(t)||0)<(Date.parse(cur.at)||0))return;await memPut(k,{v:String(r.data_value??''),at:t});changed++};
+      for(const r of rows){const tt=Date.parse(String(r&&r.updated_at||''))||0;if(tt>mx)mx=tt;if(RX_MASTER.test(String(r&&r.data_key||'')))await take(r)}
+      MYCODES=myCodes();for(const r of rows)await take(r);
+      await memSaveIndex();await IDB.put('lite_codes_sig',JSON.stringify(MYCODES));
       mx=Math.min(mx,Date.now()+60e3);if(mx)await IDB.put(SK,new Date(mx).toISOString());
-      SYNC.at=Date.now();SYNC.err='';return true}
+      SYNC.at=Date.now();SYNC.err='';if(changed)engineData();return true}
     catch(e){SYNC.err='Could not reach RCADS: '+(e.message||e);return false}})();
   try{return await SYNC.busy}finally{SYNC.busy=null;paintSync()}}
 
@@ -1451,7 +1727,7 @@ async function showGate(){const d=device();if(!d||!d.c)return notLinked();
     if(!ok){FAILS++;if(FAILS>=MAX_FAIL){FAILS=0;try{localStorage.setItem('lite_lock',String(Date.now()+LOCK_MIN*60000))}catch(e){}}try{localStorage.setItem('lite_fails',String(FAILS))}catch(e){}
       $('gMsg').style.color='#a1281f';$('gMsg').textContent='Wrong PIN.';inp.value='';return}
     FAILS=0;try{localStorage.setItem('lite_fails','0')}catch(e){}
-    ME={code:U(d.c),name:d.n||d.c,branch:U(d.b||cfg().branch)};openApp()};
+    ME={code:U(d.c),name:d.n||d.c,branch:U(d.b||cfg().branch)};engineData();openApp()};
   $('gGo').onclick=go;inp.addEventListener('keydown',e=>{if(e.key==='Enter')go()});inp.addEventListener('input',()=>{if(inp.value.length===4)go()})}
 
 /* ---------- the app ---------- */
@@ -1469,25 +1745,72 @@ function paintStatus(){if(!ME)return;const st=shiftState(ME.code);const el=$('st
   const m={NONE:['','NO TIME IN TODAY YET','Show your QR to the Guard to TIME IN.'],WORKING:['on','ON DUTY • TIME IN '+fmtT(st.recs&&st.recs[0]&&st.recs[0].date),'Show your QR to the Guard when you TIME OUT.'],BREAK:['brk','ON BREAK since '+fmtT(st.last&&st.last.date),''],ENDED:['done','DUTY DONE • TIME OUT '+fmtT(st.last&&st.last.date),'Thank you! See you on your next duty.']}[st.state];
   const h=esc(m[1])+(m[2]?'<small>'+esc(m[2])+'</small>':'');if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h;el.className='st '+m[0]}}
 function paintSync(){const el=$('syncInfo');if(!el)return;el.textContent=SYNC.err?SYNC.err:(SYNC.at?'✓ Updated '+new Date(SYNC.at).toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit'}):'Updating…')}
+/* ---------- L2: the DTR / SCHEDULE / ID ENGINE = the same code as the full RCADS (R133 core, R167, R215, R248, R347, R348, R373, R405, R496, R532, R575, R595 …),
+   loaded hidden in the background after the QR is shown. It reads only Lite's own copy of the data and has no internet. ---------- */
+let ENG=null,ENG_LOADING=null;window.__liteEngineData=new Map();
+function engineData(){const M=window.__liteEngineData;Object.keys(MEM).forEach(k=>{if(M.get(k)!==MEM[k].v)M.set(k,MEM[k].v)});
+  if(ME){M.set('rustica_central_current_branch_v1',ME.branch);M.set('rustica_r160_mypin_device',JSON.stringify({c:ME.code,b:ME.branch,n:ME.name}))}}
+function engine(){if(ENG)return Promise.resolve(ENG);if(ENG_LOADING)return ENG_LOADING;engineData();
+  ENG_LOADING=new Promise(res=>{const f=document.createElement('iframe');f.style.cssText='position:absolute;width:1px;height:1px;left:-9999px;top:0;border:0;visibility:hidden';f.setAttribute('aria-hidden','true');f.src='engine.html';
+    f.onload=()=>{const w=f.contentWindow;let n=0;(function chk(){try{if(w&&typeof w.calculateEmployeeDtrSummary==='function'&&w.rcadsR373&&w.rcadsR167){ENG=w;res(w);engineCodes(w);try{const f=engEmp(w);if(f.e&&f.e.name&&f.e.name!==ME.name){ME.name=f.e.name;$('hName').textContent=ME.name}}catch(e){}return}}catch(e){}if(++n<150)setTimeout(chk,100);else{f.remove();ENG_LOADING=null;res(null)}})()};
+    document.body.appendChild(f)});return ENG_LOADING}
+async function engineCodes(w){try{const me=ME.code;const names={};let mine='';
+  for(const B of Object.values(w.RUSTICA_BRANCHES||{})){(w.rusticaManagerLoadBranchEmployeeMaster(B.code)||[]).forEach(e=>{if(!e||!e.code)return;const n=nmKey(e.name);(names[n]=names[n]||new Set()).add(U(e.code));if(U(e.code)===me)mine=n})}
+  const list=mine&&names[mine]?[...names[mine]].sort():[me];const before=JSON.stringify(myCodes());ENGCODES=list;await IDB.put('lite_engine_codes',list);MYCODES=myCodes();
+  if(JSON.stringify(MYCODES)!==before){await seedFromOld();engineData();paintTab();sync(true).then(()=>paintTab())}}catch(e){}}
+function engEmp(w){try{const b=ME.branch;const L=(w.rusticaManagerLoadBranchEmployeeMaster(b)||[]);let e=L.find(x=>x&&U(x.code)===ME.code);if(e)return {e,b};
+  for(const B of Object.values(w.RUSTICA_BRANCHES||{})){const L2=w.rusticaManagerLoadBranchEmployeeMaster(B.code)||[];e=L2.find(x=>x&&U(x.code)===ME.code);if(e)return {e,b:B.code}}}catch(x){}return {e:{code:ME.code,name:ME.name},b:ME.branch}}
+/* MY DTR open rule — same as the full RCADS (R330 / R586 / R616): whole duty incl. break, errand and roving, 1 hour after TIME OUT, whole day on the 10th and 25th */
+const DTR_MAKERS=['SJ-EMP39','ANG-EMP43','SF-EMP03','SRF-EMP14','CAB-EMP02','CAB-EMP03'],AFTER_OUT=3600000;
+function dtrOpen(w,emp){const t=goNow();const d=new Date(t).getDate();if(d===10||d===25)return {open:true,why:'CUT-OFF REVIEW DAY — open the whole day'};
+  if(DTR_MAKERS.includes(ME.code))return {open:true};try{if(w&&w.rcadsR373&&w.rcadsR373.management&&w.rcadsR373.management(emp))return {open:true}}catch(e){}
+  const s=shiftState(ME.code);if(s.state==='WORKING'||s.state==='BREAK')return {open:true};
+  if(s.state==='ENDED'&&s.last&&(s.last.errand||s.last.roving))return {open:true};
+  if(s.state==='ENDED'){const out=Date.parse(s.last&&s.last.date);if(out&&t-out<AFTER_OUT)return {open:true,closesAt:out+AFTER_OUT}}
+  return {open:false}}
+const TAB={k:'home'};
+async function paintDtr(){const box=$('dtrBox');const w=await engine();if(!w){box.innerHTML='<div class="warn">MY DTR could not be loaded. Press REFRESH on HOME.</div>';return}
+  const f=engEmp(w);const st=dtrOpen(w,f.e);
+  if(!st.open){const h='<div class="lock"><b>🔒 MY DTR IS CLOSED</b>MY DTR opens when you TIME IN, stays open during your whole duty (break, errand, roving) and until 1 hour after your TIME OUT.<br>It is also open the whole day on the 10th and 25th (cut-off review).</div>';if(box.dataset.h!==h){box.dataset.h=h;box.innerHTML=h}return}
+  let cut=null;try{cut=w.getSavedHrCutoffPeriod()}catch(e){}
+  let html='';try{html=w.rcadsR373.dtrHtml(f.e.name+' • MY DTR',f.b,f.e,[],cut)}catch(e){html='<div class="warn">'+esc(e.message)+'</div>'}
+  const top=(st.why?'<div class="ok" style="margin-bottom:8px">📅 '+esc(st.why)+'</div>':'')+(st.closesAt?'<div class="muted" style="margin-bottom:6px">MY DTR closes at '+fmtT(st.closesAt)+' (1 hour after TIME OUT).</div>':'');
+  const h=top+html;if(box.dataset.h!==h){const sc=box.querySelector('.r373-scroll');const left=sc?sc.scrollLeft:0;box.dataset.h=h;box.innerHTML=h;const s2=box.querySelector('.r373-scroll');if(s2)s2.scrollLeft=left}}
+/* SCHEDULE — same as R415 (today + 6 days, ACS changes included) */
+function t12(v){if(!v)return '';let [h,m]=String(v).split(':').map(Number);if(isNaN(h))return String(v);const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(m||0).padStart(2,'0')+' '+ap}
+async function paintSched(){const box=$('r415Week');const w=await engine();if(!w){box.innerHTML='<div class="warn">SCHEDULE could not be loaded.</div>';return}
+  const f=engEmp(w);const pad=n=>String(n).padStart(2,'0');const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  const one=k=>{let s=null;try{s=w.getScheduleEntryForEmployeeDate(f.e,k)}catch(x){}
+    if(!s||!s.type||s.type==='EMPTY')return {t:'—',sub:'',off:false};if(s.type==='STATUS')return {t:U(s.status),sub:'',off:/OFF|REST/.test(U(s.status))};return {t:t12(s.in)+' – '+t12(s.out),sub:s.acs?'ACS':'',off:false}};
+  const d=new Date(goNow());let rows='';
+  for(let i=0;i<7;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i),k=ymd(x),o=one(k);
+    const lb=(i===0?'TODAY • ':i===1?'TOMORROW • ':'')+x.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+    rows+='<div class="r'+(i===0?' td':'')+(o.off?' off':'')+'"><b>'+esc(lb)+'</b><span>'+esc(o.t)+(o.sub?'<small>'+esc(o.sub)+'</small>':'')+'</span></div>'}
+  const h='<div class="h">📅 MY SCHEDULE — NEXT 7 DAYS</div>'+rows+'<small>— = no schedule yet (ask your Head 1). Changes in the ACS show here too.</small>';if(box.dataset.h!==h){box.dataset.h=h;box.innerHTML=h}}
+/* MY ID — the same Rustica ID design as the full RCADS (R167 / R255) */
+async function paintId(){const box=$('idBox');const w=await engine();if(!w){box.innerHTML='<div class="warn">MY ID could not be loaded.</div>';return}
+  let h='';try{const R=w.rcadsR167;const cd=R.cardData(ME.code,R.rec(ME.code));h='<div class="r167-head">🪪 MY RUSTICA ID</div><div class="r167-pair"><div class="r167-scale">'+R.front(cd)+'</div><div class="r167-scale">'+R.back(cd)+'</div></div>'}catch(e){h='<div class="warn">'+esc(e.message)+'</div>'}
+  if(box.dataset.h!==h){box.dataset.h=h;box.innerHTML=h}}
+function paintTab(){if(!ME||document.hidden)return;if(TAB.k==='dtr')paintDtr();else if(TAB.k==='sched')paintSched();else if(TAB.k==='id')paintId()}
 function openApp(){$('gate').classList.add('hidden');$('app').classList.remove('hidden');$('hName').textContent=ME.name;$('hSub').textContent=ME.code+' • '+bName(ME.branch);
   paintStatus();paintQr();paintSync();
   const sp=$('speed');sp.textContent='⏱ ready in '+((performance.now()-T0)/1000).toFixed(1)+' s';}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-go]');if(!b)return;const k=b.getAttribute('data-go');
-  document.querySelectorAll('nav [data-go]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('main [data-tab]').forEach(s=>s.classList.toggle('hidden',s.getAttribute('data-tab')!==k));window.scrollTo(0,0)});
+  document.querySelectorAll('nav [data-go]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('main [data-tab]').forEach(s=>s.classList.toggle('hidden',s.getAttribute('data-tab')!==k));window.scrollTo(0,0);TAB.k=k;paintTab()});
 $('brkD').addEventListener('toggle',()=>{BRK.at=0;paintBreak()});
 $('syncBtn').onclick=async()=>{$('syncInfo').textContent='Updating…';await sync(false);paintStatus()};
 setInterval(()=>{if(!ME||document.hidden)return;if(Date.now()-QR.at>=GO_MS)paintQr()},1000);
-setInterval(()=>{if(!ME||document.hidden)return;paintStatus()},5000);
+setInterval(()=>{if(!ME||document.hidden)return;paintStatus();paintTab()},5000);
 setInterval(()=>{if(ME&&!document.hidden)sync(false).then(paintStatus)},60000);
 setInterval(paintBreak,5000);setInterval(syncClock,10*60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ME){GEOR.at=0;sync(false).then(paintStatus);paintQr()}});
 window.addEventListener('online',()=>{syncClock();sync(false)});
-(async function boot(){await IDB.open();await memLoad();syncClock();
+(async function boot(){await IDB.open();await memLoad();try{await seedFromOld()}catch(e){}syncClock();
   /* not for HR / guard / owner phones: they keep the full RCADS */
   if(ls('rustica_r167_hrdevice_pin_flag')==='1'||ls('r182_device_role')==='HR'){gate('<h2>THIS IS AN HR DEVICE</h2><p style="font:700 13.5px Arial">RCADS Lite is for employees only.</p><a class="btn" href="https://jovilitofetizanan-hub.github.io/rustica-rcads-web/" style="text-decoration:none">OPEN THE FULL RCADS</a>');return}
   showGate();sync(false).then(()=>{if(ME)paintStatus()})})();
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})})}
-window.__lite={version:'L1'};
+window.__lite={version:'L3'};
 })();
 </script>
 </body>
