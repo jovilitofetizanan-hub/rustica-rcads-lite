@@ -10,6 +10,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(r.url); if (u.origin !== self.location.origin) return;
   const base = new URL('./', self.registration.scope).pathname; if (!u.pathname.startsWith(base)) return;   // only RCADS Lite files
   if (u.searchParams.has('clock') || u.searchParams.has('chk')) return;
+  if (u.pathname.startsWith(base + 'share/')) return;   // L6: the HR 'Lite QR' helper has its own small app
   const isPage = u.pathname === base || u.pathname === base + 'index.html' || (r.mode === 'navigate' && r.destination === 'document');   // L2: the hidden engine frame (destination 'iframe') is served as itself, never as index.html
   const key = isPage ? './index.html' : r;
   e.respondWith(caches.open(CACHE).then(c => c.match(key, { ignoreSearch: isPage }).then(hit => {
