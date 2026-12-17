@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-lite-192.png">
 <link rel="apple-touch-icon" href="icon-lite-192.png">
-<title>RCADS Lite — L11 (TEST)</title>
+<title>RCADS Lite — L12 (TEST)</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#3d2615;color:#3a2210;font-family:Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -1778,15 +1778,19 @@ function dtrOpen(w,emp){const t=goNow();const d=new Date(t).getDate();if(d===10|
   if(s.state==='ENDED'&&s.last&&(s.last.errand||s.last.roving))return {open:true};
   if(s.state==='ENDED'){const out=Date.parse(s.last&&s.last.date);if(out&&t-out<AFTER_OUT)return {open:true,closesAt:out+AFTER_OUT}}
   return {open:false}}
+function curCut(t){const x=new Date((+t||Date.now())+8*3600000);const y=x.getUTCFullYear(),m=x.getUTCMonth(),d=x.getUTCDate();const P=(Y,M,D)=>{const z=new Date(Date.UTC(Y,M,D));return z.getUTCFullYear()+'-'+String(z.getUTCMonth()+1).padStart(2,'0')+'-'+String(z.getUTCDate()).padStart(2,'0')};
+  if(d>=11&&d<=25)return {from:P(y,m,11),to:P(y,m,25)};if(d>=26)return {from:P(y,m,26),to:P(y,m+1,10)};return {from:P(y,m-1,26),to:P(y,m,10)}}
+function cutLbl(c){const f=k=>{const [Y,M,D]=k.split('-').map(Number);return new Date(Y,M-1,D).toLocaleDateString('en-US',{month:'short',day:'numeric'})};return f(c.from)+' – '+f(c.to)+', '+c.to.slice(0,4)}
 const TAB={k:'home'};
 async function paintDtr(){const box=$('dtrBox');const w=await engine();if(!w){box.innerHTML='<div class="warn">MY DTR could not be loaded. Press REFRESH on HOME.</div>';return}
   const f=engEmp(w);const st=dtrOpen(w,f.e);
   if(!st.open){const h='<div class="lock"><b>🔒 MY DTR IS CLOSED</b>MY DTR opens when you TIME IN, stays open during your whole duty (break, errand, roving) and until 1 hour after your TIME OUT.<br>It is also open the whole day on the 10th and 25th (cut-off review).</div>';if(box.dataset.h!==h){box.dataset.h=h;box.innerHTML=h}return}
-  let cut=null;try{cut=w.getSavedHrCutoffPeriod()}catch(e){}
+  /* L12: MY DTR shows the CURRENT cutoff (11–25 or 26–10 of today, Manila time), not the cutoff HR saved for payroll */
+  const cut=curCut(goNow());
   let html='';try{html=w.rcadsR373.dtrHtml(f.e.name+' • MY DTR',f.b,f.e,[],cut)}catch(e){html='<div class="warn">'+esc(e.message)+'</div>'}
   const top=(st.why?'<div class="ok" style="margin-bottom:8px">📅 '+esc(st.why)+'</div>':'')+(st.closesAt?'<div class="muted" style="margin-bottom:6px">MY DTR closes at '+fmtT(st.closesAt)+' (1 hour after TIME OUT).</div>':'');
   const live='<div class="muted" style="margin-bottom:6px;font-weight:700">'+(SYNC.err?'⚠ '+esc(SYNC.err):'🟢 LIVE'+(SYNC.at?' • updated '+fmtT(SYNC.at):''))+'</div>';
-  const h=live+top+html;if(box.dataset.h!==h){const sc=box.querySelector('.r373-scroll');const left=sc?sc.scrollLeft:0;box.dataset.h=h;box.innerHTML=h;const s2=box.querySelector('.r373-scroll');if(s2)s2.scrollLeft=left}}
+  const h=live+'<div class="ok" style="margin-bottom:8px">📆 CURRENT CUTOFF: '+esc(cutLbl(cut))+'</div>'+top+html;if(box.dataset.h!==h){const sc=box.querySelector('.r373-scroll');const left=sc?sc.scrollLeft:0;box.dataset.h=h;box.innerHTML=h;const s2=box.querySelector('.r373-scroll');if(s2)s2.scrollLeft=left}}
 /* SCHEDULE — same as R415 (today + 6 days, ACS changes included) */
 function t12(v){if(!v)return '';let [h,m]=String(v).split(':').map(Number);if(isNaN(h))return String(v);const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(m||0).padStart(2,'0')+' '+ap}
 async function paintSched(){const box=$('r415Week');const w=await engine();if(!w){box.innerHTML='<div class="warn">SCHEDULE could not be loaded.</div>';return}
@@ -1821,7 +1825,7 @@ window.addEventListener('online',()=>{syncClock();sync(false)});
   if(ls('rustica_r167_hrdevice_pin_flag')==='1'||ls('r182_device_role')==='HR'){gate('<h2>THIS IS AN HR DEVICE</h2><p style="font:700 13.5px Arial">RCADS Lite is for employees only.</p><a class="btn" href="https://jovilitofetizanan-hub.github.io/rustica-rcads-web/" style="text-decoration:none">OPEN THE FULL RCADS</a>');return}
   showGate();sync(false).then(()=>{if(ME)paintStatus()})})();
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})})}
-window.__lite={version:'L11'};
+window.__lite={version:'L12'};
 })();
 </script>
 
