@@ -10,13 +10,13 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-lite-192.png">
 <link rel="apple-touch-icon" href="icon-lite-192.png">
-<title>RCADS Lite — L9 (TEST)</title>
+<title>RCADS Lite — L10 (TEST)</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#3d2615;color:#3a2210;font-family:Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
 body{min-height:100vh;overscroll-behavior:none}
 #app{max-width:480px;margin:0 auto;min-height:100vh;background:#f6efe3;display:flex;flex-direction:column}
-header{background:linear-gradient(180deg,#2d150b,#4c2b17);color:#f3e2c4;padding:14px 16px 12px;text-align:center;position:relative}
+header{background:linear-gradient(180deg,#2d150b,#4c2b17);color:#f3e2c4;padding:46px 16px 12px;text-align:center;position:relative}
 header .brand{font:900 11px Arial;letter-spacing:3px;color:#d7ad63}
 header .nm{font:900 18px Arial;margin-top:6px;color:#f7c86b}
 header .sub{font:700 12px Arial;opacity:.85;margin-top:2px}
@@ -46,7 +46,7 @@ nav button.on{background:#5b3519;color:#fff}
 .hidden{display:none!important}
 .soon{text-align:center;padding:30px 10px;font:800 14px/1.5 Arial;color:#7a5a3a}
 details summary{cursor:pointer;font:800 13px Arial;color:#5b3519;padding:6px 0}
-#speed{position:fixed;right:6px;top:6px;background:rgba(0,0,0,.45);color:#fff;font:700 10px Arial;padding:3px 6px;border-radius:8px;z-index:9}
+#speed{position:fixed;right:6px;bottom:84px;background:rgba(0,0,0,.45);color:#fff;font:700 10px Arial;padding:3px 6px;border-radius:8px;z-index:9}
 #gate{position:fixed;inset:0;background:linear-gradient(160deg,#3d2615,#6b3f1d);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
 #gate .box{width:100%;max-width:380px;background:#fffaf2;border-radius:18px;padding:22px 18px;text-align:center}
 #gate img{width:76px;height:76px;border-radius:50%}
@@ -296,9 +296,9 @@ body.r373-doclocked #employeeSimplePanel [data-r159-doc],body.r373-doclocked #em
 </head>
 <body>
 <div id="speed"></div>
-<div id="gate"><div class="box"><img src="icon-lite-192.png" alt=""><div class="t">RUSTICA • RCADS LITE</div><div id="gateBody"><h2>Opening…</h2></div></div></div>
+<div id="gate"><div class="box"><img src="icon-lite-192.png" alt=""><div class="t">RUSTICA • RCADS LITE <b class="liteVer"></b></div><div id="gateBody"><h2>Opening…</h2></div><button type="button" id="gUpd" style="margin-top:12px;border:1px solid #c9a77a;background:#fff;color:#5b3519;border-radius:10px;padding:8px 12px;font:900 12px Arial;cursor:pointer">⬆ UPDATE RCADS LITE</button></div></div>
 <div id="app" class="hidden">
-  <header><button type="button" id="hOut" title="LOG OUT" style="position:absolute;left:10px;top:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:10px;padding:6px 9px;font:900 11px Arial;cursor:pointer">⏻ LOG OUT</button><div class="brand">RUSTICA • RCADS LITE</div><div class="nm" id="hName"></div><div class="sub" id="hSub"></div></header>
+  <header><button type="button" id="hOut" title="LOG OUT" style="position:absolute;left:10px;top:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:10px;padding:6px 9px;font:900 11px Arial;cursor:pointer">⏻ LOG OUT</button><button type="button" id="hUpd" title="UPDATE" style="position:absolute;right:10px;top:10px;border:1px solid rgba(255,255,255,.35);background:#2e8b57;color:#fff;border-radius:10px;padding:6px 9px;font:900 11px Arial;cursor:pointer">⬆ UPDATE</button><div class="brand">RUSTICA • RCADS LITE <b class="liteVer" style="color:#fff;background:rgba(255,255,255,.15);border-radius:8px;padding:1px 6px;margin-left:4px"></b></div><div class="nm" id="hName"></div><div class="sub" id="hSub"></div></header>
   <main>
     <section data-tab="home">
       <div class="card"><div class="st" id="status">…</div></div>
@@ -1579,7 +1579,7 @@ function __require(id){if(__cache[id])return __cache[id].exports;if(!__mods[id])
 </script>
 <script id="liteLz">var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$",e={};function t(r,o){if(!e[r]){e[r]={};for(var n=0;n<r.length;n++)e[r][r.charAt(n)]=n}return e[r][o]}var i={compressToBase64:function(r){if(null==r)return"";var n=i._compress(r,6,function(r){return o.charAt(r)});switch(n.length%4){default:case 0:return n;case 1:return n+"===";case 2:return n+"==";case 3:return n+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(n){return t(o,r.charAt(n))})},compressToUTF16:function(o){return null==o?"":i._compress(o,15,function(o){return r(o+32)})+" "},decompressFromUTF16:function(r){return null==r?"":""==r?null:i._decompress(r.length,16384,function(o){return r.charCodeAt(o)-32})},compressToUint8Array:function(r){for(var o=i.compress(r),n=new Uint8Array(2*o.length),e=0,t=o.length;e<t;e++){var s=o.charCodeAt(e);n[2*e]=s>>>8,n[2*e+1]=s%256}return n},decompressFromUint8Array:function(o){if(null==o)return i.decompress(o);for(var n=new Array(o.length/2),e=0,t=n.length;e<t;e++)n[e]=256*o[2*e]+o[2*e+1];var s=[];return n.forEach(function(o){s.push(r(o))}),i.decompress(s.join(""))},compressToEncodedURIComponent:function(r){return null==r?"":i._compress(r,6,function(r){return n.charAt(r)})},decompressFromEncodedURIComponent:function(r){return null==r?"":""==r?null:(r=r.replace(/ /g,"+"),i._decompress(r.length,32,function(o){return t(n,r.charAt(o))}))},compress:function(o){return i._compress(o,16,function(o){return r(o)})},_compress:function(r,o,n){if(null==r)return"";var e,t,i,s={},u={},a="",p="",c="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i),Object.prototype.hasOwnProperty.call(s,a)||(s[a]=f++,u[a]=!0),p=c+a,Object.prototype.hasOwnProperty.call(s,p))c=p;else{if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++),s[p]=f++,c=String(a)}if(""!==c){if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==o-1){d.push(n(m));break}v++}return d.join("")},decompress:function(r){return null==r?"":""==r?null:i._decompress(r.length,32768,function(o){return r.charCodeAt(o)})},_decompress:function(o,n,e){var t,i,s,u,a,p,c,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,a=Math.pow(2,2),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 2:return""}for(l[3]=c,i=c,v.push(c);;){if(g.index>o)return"";for(s=0,a=Math.pow(2,d),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(c=s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[c])m=l[c];else{if(c!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),i=m,0==--f&&(f=Math.pow(2,d),d++)}}};return i}();;window.LZString=LZString;</script>
 <script id="liteApp">
-/* RCADS LITE — L9 (TEST, Dec 17 2026) • no OPEN FULL RCADS button, sync works again • L8 LOG OUT + UPDATE • L7 green QR box like the full RCADS
+/* RCADS LITE — L10 (TEST, Dec 17 2026) • version + UPDATE on top and on the PIN screen • L9 • no OPEN FULL RCADS button, sync works again • L8 LOG OUT + UPDATE • L7 green QR box like the full RCADS
    Employee app only. READ-ONLY toward the cloud: it never writes any RCADS data.
    • Same Supabase, same device key, same personal PIN (checked exactly like the full RCADS, R160).
    • Attendance QR = the same signed RCADSPASS "GO" QR as the full RCADS (R181/R487/R505/R506): new QR every second,
@@ -1820,7 +1820,7 @@ window.addEventListener('online',()=>{syncClock();sync(false)});
   if(ls('rustica_r167_hrdevice_pin_flag')==='1'||ls('r182_device_role')==='HR'){gate('<h2>THIS IS AN HR DEVICE</h2><p style="font:700 13.5px Arial">RCADS Lite is for employees only.</p><a class="btn" href="https://jovilitofetizanan-hub.github.io/rustica-rcads-web/" style="text-decoration:none">OPEN THE FULL RCADS</a>');return}
   showGate();sync(false).then(()=>{if(ME)paintStatus()})})();
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})})}
-window.__lite={version:'L9'};
+window.__lite={version:'L10'};
 })();
 </script>
 
@@ -1847,6 +1847,7 @@ window.__lite={version:'L9'};
     try{const r=await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/<title>([^<]*)<\/title>/i);const v=m?verOf(m[1]):'';
       if(v&&MINE&&v!==MINE)bar(v)}catch(e){}}
   function wire(){const o=$('outBtn'),h=$('hOut'),u=$('updBtn'),vi=$('verInfo');if(o&&!o.__l8){o.__l8=1;o.onclick=logout}if(h&&!h.__l8){h.__l8=1;h.onclick=logout}if(u&&!u.__l8){u.__l8=1;u.onclick=update}
+    ['hUpd','gUpd'].forEach(id=>{const x=$(id);if(x&&!x.__l8){x.__l8=1;x.onclick=update}});document.querySelectorAll('.liteVer').forEach(x=>{x.textContent=MINE||''});
     if(vi&&!vi.textContent)vi.textContent='RCADS Lite '+(MINE||'')}
   wire();document.addEventListener('DOMContentLoaded',wire);
   setTimeout(check,5000);setInterval(check,10*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
